@@ -201,11 +201,10 @@ const books=[
 {id:"about",en:"About Me",zh:"关于我",color:"#536353",h:310,intro:["A curiosity about people, a respect for detail.","对人的关注，对细节的尊重。"]},
 {id:"education",en:"Educational Journey",zh:"教育旅程",color:"#77634b",h:345,timeline:true,intro:["Learning to connect marketing, risk and business decisions.","在市场营销、风险管理与商业决策之间建立联系。"]},
 {id:"career",en:"Career Footprints",zh:"职场足迹",color:"#3f5059",h:330,timeline:true,intro:["Different industries, one consistent interest in turning insight into action.","在不同的行业实践中，将洞察转化为行动。"]},
-{id:"campus",en:"Campus Stage",zh:"校园舞台",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
+{id:"campus",en:"Campus Stories",zh:"校园故事",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
 {id:"research",en:"Research & Projects",zh:"研究与项目",color:"#4b5850",h:350,timeline:true,intro:["Asking better questions before reaching conclusions.","在得出结论之前，先提出更好的问题。"]},
-{id:"toolkit",en:"Toolkit",zh:"工具箱",color:"#6b6254",h:300,intro:["Methods and tools for thoughtful execution.","支持思考与执行的方法和工具。"]},
-{id:"reflection",en:"My Reflection",zh:"我的思考",color:"#544c5b",h:325,intro:["Notes on learning, service and long-term value.","关于学习、服务与长期价值的笔记。"]},
-{id:"leisure",en:"Leisure Moments",zh:"闲时碎片",color:"#65694e",h:310,intro:["A quieter space beyond work and study.","工作与学习之外的留白。"]},
+{id:"portfolio",en:"Portfolio",zh:"作品选集",color:"#795e48",h:320,intro:["Selected work, from an idea to something tangible.","从创意到实际产出的作品选集。"]},
+{id:"ai-lab",en:"AI Lab",zh:"AI 学习研究室",color:"#4f6260",h:335,intro:["A space to learn, experiment and build with AI.","一个学习、探索与实践 AI 的空间。"]},
 {id:"contact",en:"Contact",zh:"来信",color:"#745c43",h:290,intro:["Thank you for reading. I look forward to connecting.","感谢阅读，期待与你交流。"]}
 ];
 const records={
@@ -226,6 +225,25 @@ const records={
  reflection:[{title:["From details to value","从细节到价值"],body:[["A task is not only a process to complete; it is also a chance to understand the needs behind it.","一项任务不仅是需要完成的流程，也是理解其背后需求的机会。"]],slot:["Reading notes","阅读笔记"]},{title:["Business and trust","商业与信任"],body:[["I am interested in how businesses balance immediate outcomes with the relationships and risk decisions that sustain them over time.","我关注企业如何在短期成果与长期客户关系、风险决策之间取得平衡。"]],slot:["Industry notes","行业思考笔记"]}],
  leisure:[{title:["Travel & everyday observations","旅行与日常观察"],body:[["A space for photographs and small stories beyond the professional journey.","留给旅途照片与职业旅程之外的小故事。"]],slot:["Travel photograph","旅行照片"]},{title:["Quiet moments","日常留白"],slot:["Everyday photograph","生活照片"]}]
 };
+
+/* Editorial content and photo mapping. Keep undated roles undated rather than inventing dates. */
+const photo=n=>"assets/photos/photo-"+String(n).padStart(2,"0")+".jpg";
+records.education.push({title:["Beta Gamma Sigma","Beta Gamma Sigma 国际商业荣誉学会"],role:["Student representative","学生代表"]});
+records.career.forEach(r=>{delete r.slot;if(r.title==="teslaTitle"){r.photos=[8];r.slot=["Tesla internship memories","特斯拉实习纪念"];}});
+records.about=records.about.slice(0,1);
+records.campus[0].date="2026.07.19";
+records.campus[0].role=["Event Planning Student Assistant","活动策划学生助手"];
+records.campus[0].photos=[6,7];
+records.campus[0].body=[
+["For nearly 200 incoming mainland postgraduate students, I helped plan the “Pokfulam Road Story” welcome event. The newcomer-village concept brought resource packs, mission unlocks and a life map into promotion and event flow. Senior students shared practical advice on course selection, campus facilities, housing, transport, job hunting and life in Hong Kong.","面向近 200 名即将赴港的内地研究生，参与策划“薄扶林道物语”新生见面会；以“新手村”为主题概念，将“资源包、任务解锁、生活地图”等元素嵌入活动宣传和流程中，并通过学长学姐分享覆盖课程选修、校园设施、租房交通、求职及香港生活等高频议题；"],
+["Inspired by pixel-game missions, I helped organize ten teams across six interactive check-in points. I independently planned one activity and handled poster production, community promotion, registration notices, materials and logistics.","在线下破冰环节中，借鉴像素游戏的任务打卡形式，协助组织 10 个小组完成 6 个互动打卡点；独立策划其中 1 个点位活动，并负责海报制作、社群宣传、报名通知及前期物料和后勤准备。"]];
+records.campus[2]={title:["Student representation","学生代表"],body:[["Operational Risk Management student representative; Student–Staff Consultation Group Committee student representative.","运营风险管理部门学生代表；师生咨询小组委员会学生代表。"]]};
+records.campus.splice(1,0,{title:["Graduation memories","毕业纪念"],photos:[1,2,3,4],slot:["Lingnan University graduation photographs","岭南大学毕业照"]},{title:["Learning together at HKU","港大小组学习"],photos:[5],slot:["HKU group assignment photograph","港大小组作业合照"]});
+records.campus.push({title:["Congregation ambassador","毕业典礼大使"],photos:[9],slot:["Student ambassador badge","学生大使证件照"]},{title:["Info Day student ambassador","Info Day 学生大使"]},{title:["Career Day student helper","Career Day 学生助手"]});
+records.research.push({title:["LUBCC business case competition","LUBCC 商业案例竞赛"],role:["Team project","小组项目"],photos:[10],slot:["Competition team photograph","商赛小组合照"]});
+records.portfolio=[{title:["ESG recycled-paper workshop","ESG 再造纸工坊"],body:["campusTwo"],media:"https://huang-chenxi-portfolio.netlify.app/public/lu-ilp-esg-poster.jpg",slot:["Event poster","活动海报"]}];
+delete records.reflection;delete records.leisure;
+
 let language="en";
 const t=x=>Array.isArray(x)?x[language==="zh"?1:0]:(translations[language][x]??x??"");
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -234,25 +252,41 @@ const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const cover=document.querySelector("#intro"),shelf=document.querySelector("#bookshelf"),chapter=document.querySelector("#chapter");
 const back=()=>'<a class="back-book" href="?view=bookshelf">▥ &nbsp; Back to Bookshelf</a>';
 function renderShelf(){
- shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–09</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Nine volumes, each a different part of my journey. Select a spine to begin reading.","九本书，九段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><div class="shelf-row">'+books.map((b,i)=>'<a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+';--h:'+b.h+'px"><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
+ shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–08</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Eight volumes, each a different part of my journey. Select a spine to begin reading.","八本书，八段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><div class="shelf-row">'+books.map((b,i)=>'<a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+';--h:'+b.h+'px"><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
 }
 function story(r){
- const media=r.media?'<img src="'+esc(r.media)+'" alt="'+e(r.slot)+'" loading="lazy" decoding="async">':'<div class="image-slot">'+e(r.slot||["Image space","图片预留"])+'</div>';
- return '<article class="story reveal"><div>'+(r.date?'<div class="date">'+esc(r.date)+'</div>':'')+'<h2>'+e(r.title)+'</h2>'+(r.role?'<p class="role">'+e(r.role)+'</p>':'')+(r.body||[]).map(p=>'<p>'+e(p)+'</p>').join("")+(r.courses?'<p class="role">'+e("courseLabel")+'</p><div class="course-cluster">'+r.courses.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'</div><figure class="story-media">'+media+'<figcaption>'+e(r.slot||["Image space","图片预留"])+'</figcaption></figure></article>';
+ const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
+ const media=urls.length?'<figure class="story-media photo-gallery">'+urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("")+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':r.slot?'<figure class="story-media"><div class="image-slot">'+e(r.slot)+'</div></figure>':'';
+ const paragraphs=(r.body||[]).map(p=>'<p>'+e(p)+'</p>');
+ const long=paragraphs.length>1&&t((r.body||[])[0]).length>140;
+ const body=long?paragraphs[0]+'<details class="read-more"><summary>'+e(["Continue reading","继续阅读"])+'</summary>'+paragraphs.slice(1).join("")+'</details>':paragraphs.join("");
+ return '<article class="story reveal '+(media?'has-media':'text-only')+'"><div>'+(r.date?'<div class="date" title="'+e(r.role||r.title)+'">'+esc(r.date)+'</div>':'')+'<h2>'+e(r.title)+'</h2>'+(r.role?'<p class="role">'+e(r.role)+'</p>':'')+body+(r.courses?'<p class="role">'+e("courseLabel")+'</p><div class="course-cluster">'+r.courses.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'</div>'+media+'</article>';
 }
-function toolkit(){
- const groups=[{title:["Business research & analytics","商业研究与数据分析"],body:["aiTwoBody",["Python for Business Analytics · SPSS · Bloomberg","Python 商业分析 · SPSS · Bloomberg"]]},{title:["Operations & professional knowledge","运营与专业知识"],body:["aiThreeBody",["Marketing · risk and insurance management · reinsurance","市场营销 · 风险与保险管理 · 再保险"]]},{title:["Visual communication","视觉沟通"],body:["aiFourBody"]},{title:["AI learning","AI 学习"],body:["aiOneBody","aiFiveBody"],link:"https://cat-campaign.netlify.app"},{title:["Languages","语言"],body:[["Chinese / English","中文 / 英文"]]}];
- return '<div class="tool-grid">'+groups.map(g=>'<article class="tool-card reveal"><h2>'+e(g.title)+'</h2>'+g.body.map(p=>'<p>'+e(p)+'</p>').join("")+(g.link?'<a href="'+g.link+'" target="_blank" rel="noopener">'+e("aiFiveCta")+'</a>':'')+'</article>').join("")+'</div>';
+function aiLab(){
+ const groups=[["aiOneTitle","aiOneBody"],["aiTwoTitle","aiTwoBody"],["aiThreeTitle","aiThreeBody"],["aiFourTitle","aiFourBody"],["aiFiveTitle","aiFiveBody"]];
+ return '<div class="lab-notes">'+groups.map(g=>'<article class="lab-note reveal"><h2>'+e(g[0])+'</h2><p>'+e(g[1])+'</p></article>').join("")+'</div><section class="lab-experiment reveal"><h2>'+e(["Interactive experiment","交互实验"])+'</h2><p>'+e(["An external interactive cat experience. Load the preview when you are ready, or open the original site in a new tab.","外部猫咪交互体验。你可以按需加载预览，或在新标签页打开原网站。"])+'</p><details class="cat-preview"><summary>'+e(["Load interactive preview","加载交互预览"])+'</summary></details><a class="external-lab" href="https://cat-campaign.netlify.app" target="_blank" rel="noopener noreferrer">'+e(["Open original experiment ↗","打开原作品 ↗"])+'</a></section>';
 }
-function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div><figure class="story-media"><div class="image-slot">'+e(["Personal note / photograph","个人留言 / 照片"])+'</div></figure></article>'}
+function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div></article>'}
 function renderChapter(b){
- chapter.className="chapter"+(b.timeline?" timeline":"");
- chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 09</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="toolkit"?toolkit():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back()+'</footer>';
+ chapter.className="chapter chapter-"+b.id+(b.timeline?" timeline":"");
+ chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 08</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back()+'</footer>';
 }
+/* Image preview and opt-in external embed. */
+const lightbox=document.createElement("dialog");
+lightbox.className="photo-dialog";
+lightbox.innerHTML='<button type="button" aria-label="Close image preview">×</button><img alt="">';
+document.body.append(lightbox);
+lightbox.querySelector("button").onclick=()=>lightbox.close();
+lightbox.addEventListener("click",ev=>{if(ev.target===lightbox)lightbox.close()});
+chapter.addEventListener("click",ev=>{
+ const link=ev.target.closest(".photo-preview");if(!link||ev.ctrlKey||ev.metaKey||!lightbox.showModal)return;
+ ev.preventDefault();const img=lightbox.querySelector("img");img.src=link.href;img.alt=link.querySelector("img").alt;lightbox.showModal();
+});
+chapter.addEventListener("toggle",ev=>{const d=ev.target;if(d.matches(".cat-preview")&&d.open&&!d.querySelector("iframe")){const frame=document.createElement("iframe");frame.src="https://cat-campaign.netlify.app";frame.title="Interactive cat experiment";frame.loading="lazy";frame.referrerPolicy="no-referrer";d.append(frame)}},true);
 function animateChapter(){
  if(motion.matches||!window.gsap)return;
  gsap.from(chapter.querySelector(".chapter-heading"),{opacity:0,x:12,duration:.45,ease:"power2.out"});
- if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting){gsap.from(v.target,{opacity:.25,y:15,duration:.55,ease:"power2.out"});obs.unobserve(v.target)}})},{threshold:.12});chapter.querySelectorAll(".reveal").forEach(x=>obs.observe(x));}
+ if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting){gsap.from(v.target,{opacity:.35,y:12,duration:.48+(Array.from(chapter.querySelectorAll(".reveal")).indexOf(v.target)%3)*.09,ease:"power2.out"});obs.unobserve(v.target)}})},{threshold:.12});chapter.querySelectorAll(".reveal").forEach(x=>obs.observe(x));}
 }
 function route({focus=false,scroll=true}={}){
  const q=new URLSearchParams(location.search),b=books.find(b=>b.id===q.get("chapter"));
