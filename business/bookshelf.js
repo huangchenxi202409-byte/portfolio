@@ -229,6 +229,8 @@ const records={
 /* Editorial content and photo mapping. Keep undated roles undated rather than inventing dates. */
 const photo=n=>"assets/photos/"+n+".JPG";
 records.education.push({title:["Beta Gamma Sigma","Beta Gamma Sigma 国际商业荣誉学会"],role:["Student representative","学生代表"]});
+records.education[1].photos=[1,2,3,4];
+records.education[1].slot=["Lingnan University graduation memories","岭南大学毕业照合集"];
 records.career.forEach(r=>{delete r.slot;if(r.title==="teslaTitle"){r.photos=[8];r.slot=["Tesla internship memories","特斯拉实习纪念"];}});
 records.about=records.about.slice(0,1);
 records.campus[0].date="2026.07.19";
@@ -238,7 +240,7 @@ records.campus[0].body=[
 ["For nearly 200 incoming mainland postgraduate students, I helped plan the “Pokfulam Road Story” welcome event. The newcomer-village concept brought resource packs, mission unlocks and a life map into promotion and event flow. Senior students shared practical advice on course selection, campus facilities, housing, transport, job hunting and life in Hong Kong.","面向近 200 名即将赴港的内地研究生，参与策划“薄扶林道物语”新生见面会；以“新手村”为主题概念，将“资源包、任务解锁、生活地图”等元素嵌入活动宣传和流程中，并通过学长学姐分享覆盖课程选修、校园设施、租房交通、求职及香港生活等高频议题；"],
 ["Inspired by pixel-game missions, I helped organize ten teams across six interactive check-in points. I independently planned one activity and handled poster production, community promotion, registration notices, materials and logistics.","在线下破冰环节中，借鉴像素游戏的任务打卡形式，协助组织 10 个小组完成 6 个互动打卡点；独立策划其中 1 个点位活动，并负责海报制作、社群宣传、报名通知及前期物料和后勤准备。"]];
 records.campus[2]={title:["Student representation","学生代表"],body:[["Operational Risk Management student representative; Student–Staff Consultation Group Committee student representative.","运营风险管理部门学生代表；师生咨询小组委员会学生代表。"]]};
-records.campus.splice(1,0,{title:["Graduation memories","毕业纪念"],photos:[1,2,3,4],slot:["Lingnan University graduation photographs","岭南大学毕业照"]},{title:["Learning together at HKU","港大小组学习"],photos:[5],slot:["HKU group assignment photograph","港大小组作业合照"]});
+records.campus.splice(1,0,{title:["Learning together at HKU","港大小组学习"],photos:[5],slot:["HKU group assignment photograph","港大小组作业合照"]});
 records.campus.push({title:["Congregation ambassador","毕业典礼大使"],photos:[9],slot:["Student ambassador badge","学生大使证件照"]},{title:["Info Day student ambassador","Info Day 学生大使"]},{title:["Career Day student helper","Career Day 学生助手"]});
 records.research.push({title:["LUBCC business case competition","LUBCC 商业案例竞赛"],role:["Team project","小组项目"],photos:[10],slot:["Competition team photograph","商赛小组合照"]});
 records.portfolio=[{title:["ESG recycled-paper workshop","ESG 再造纸工坊"],body:["campusTwo"],media:"https://huang-chenxi-portfolio.netlify.app/public/lu-ilp-esg-poster.jpg",slot:["Event poster","活动海报"]}];
