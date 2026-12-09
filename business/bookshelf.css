@@ -90,3 +90,8 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
 .chapter-portfolio .story{gap:52px}.chapter-about .story{max-width:850px;margin:auto}
 @media(max-width:760px){.story.has-media:nth-child(even) .story-media,.story.has-media:nth-child(even)>div:first-child{grid-column:auto;grid-row:auto}.chapter-campus .story.has-media,.lab-notes{grid-template-columns:1fr}.chapter-portfolio .story{gap:20px}}
 @media(prefers-reduced-motion:reduce){.photo-preview img{transition:none!important;transform:none!important}}
+
+/* Parallax moves only image wrappers by at most seven pixels. */
+.photo-preview{transform:translate3d(0,var(--photo-drift,0px),0)}
+.photo-unavailable{display:grid;place-items:center;min-height:110px;padding:15px;background:#e9e3d7;border:1px solid #d3cbbb;color:#6c6253;font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){.photo-preview{transform:none!important}}
