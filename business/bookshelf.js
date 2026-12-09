@@ -1,0 +1,278 @@
+const translations = {
+  en: {
+    navIntro: "Intro",
+    navTimeline: "Timeline",
+    navAi: "AI Library",
+    langLabel: "EN",
+    heroPill: "Business Development · Commercial Operations · Client Growth",
+    heroLine: "Making the impossible possible.",
+    heroBody:
+      "I connect customer needs, commercial processes, and cross-functional execution. From renewal analysis and solution fit to supplier onboarding, contracts, and customer-facing operations, I help commercial teams move partnerships forward with clarity.",
+    contactPhone: "Phone",
+    contactEmail: "Email",
+    contactWechat: "WeChat",
+    explore: "Explore journey",
+    factOne: "HKU MSc Marketing",
+    factTwo: "Client Focus · Follow-through",
+    factThree: "GPA 3.88 / First Class",
+    tagDetail: "Detail-minded",
+    tagAi: "AI Learner",
+    tagResilient: "Resilient",
+    tagPersistent: "Persistent",
+    portraitCaption: "Detail-minded. People-aware. Execution-driven.",
+    timelineKicker: "Education on the left · Business development experience on the right",
+    timelineTitle: "A timeline of client growth, commercial insight, and execution.",
+    timelineBody:
+      "Across commercial development, operations, client service, and research, I have learned to understand needs, structure opportunities, coordinate teams, and move partnerships toward delivery.",
+    tagEducation: "Education",
+    tagOperations: "Operations",
+    tagCampus: "Campus",
+    tagResearch: "Research",
+    tagInvestment: "Investment",
+    tagEvent: "Event Marketing",
+    tagInsurance: "Commercial Development",
+    tagBanking: "Banking",
+    courseLabel: "Selected Coursework",
+    hkuTitle: "University of Hong Kong",
+    hkuDesc: "MSc in Marketing",
+    taipingTitle: "China Taiping",
+    taipingRole: "Business Development Intern",
+    taipingOne:
+      "Drafted renewal-analysis reports for 10 cedants, reviewing treaty wording and broker materials; synthesized large-loss changes, claims mix, contract terms, profitability, and risk structure to support market underwriting's renewal assessment.",
+    taipingTwo:
+      "Analyzed client risk structures, business needs, and solution fit across proportional and non-proportional reinsurance products; validated and recorded 25+ new and renewal cases to support client follow-up and business analysis.",
+        teslaTitle: "Tesla",
+    teslaRole: "Business Operations Intern",
+    teslaOne:
+      "Configured and validated customer-facing store information for openings, closures, and service changes, including addresses, operating status, geofencing, and service functions.",
+    teslaTwo:
+      "Created 100+ supplier codes, mapped supplier-onboarding materials and approval points, and coordinated the workflow with legal and finance; refined the intern operations SOP to reduce hand-off friction.",
+    teslaThree:
+      "Supported contract administration for stores and charging operations, completing verification, stamping, filing, and system entry for 30+ items per day.",
+    lnTitle: "Lingnan University",
+    lnDesc: "BBA in Business Management - Risk and Insurance Management, GPA 3.88/4.0, First Class Honours",
+    lnOne:
+      "Scholarships from APEC, HKSAR Government, AR Charitable Foundation, and HKCGI Foundation.",
+    lnTwo:
+      "Student representative for business programme, operational risk management, and student-staff consultation.",
+    campusTitle: "Lingnan University",
+    campusRole: "Undergraduate Business Programme Committee Intern",
+    campusOne:
+      "Collected student feedback on courses and teaching, translated it into visualized findings, and supported faculty-student communication loops.",
+    campusTwo:
+      "Supported the ESG recycled-paper workshop with activity-flow design, poster production, promotion, registration, partner coordination, and on-site execution.",
+    posterCta: "Point here · see the poster",
+    researchTitle: "Academic Research",
+    researchRole: "Research Intern in Consumer Behavior",
+    researchOne:
+      "Supported a three-month campus experiment on quantity-quality trade-offs through survey design, participant recruitment, and fieldwork, contributing to 500+ collected responses.",
+    researchTwo:
+      "Supported a study of environmental cues in male consumer behavior through questionnaire administration, data organization, and academic literature research.",
+    orientTitle: "Orient Securities Headquarters",
+    orientRole: "Private Equity Project Team Intern",
+    orientOne:
+      "Joined four due-diligence sessions for two portfolio targets; synthesized company and industry information across business model, market position, competition, operating performance, and risk.",
+    orientTwo:
+      "Condensed 50+ pages of meeting notes into a 10-page investment brief and maintained materials for 7 portfolio companies and 10+ post-investment and fund-operation reports.",
+    ccbTitle: "China Construction Bank",
+    ccbRole: "Service Intern",
+    ccbOne:
+      "Supported customer triage, business enquiries, document pre-review, identity verification, and account-opening basics while maintaining compliant service flow.",
+    ccbTwo:
+      "Identified potential bancassurance needs from asset allocation, maturing deposits, and retirement planning, then connected customers with the insurance team.",
+    hkubspaTitle: "HKU Business School Postgraduate Students and Alumni Association",
+    hkubspaRole: "Event Planning and Communications",
+    hkubspaOne:
+      "Co-planned the \"Pokfulam Road Story\" Shanghai new-student meet-up for nearly 200 incoming mainland postgraduate students, using a \"newcomer village\" theme and resource packs, mission unlocks, and a life map in its campaign expression.",
+    hkubspaTwo:
+      "Organized ten teams across six interactive check-in points inspired by pixel-game task mechanics; independently planned one activity and supported posters, community communication, registration, materials, and logistics.",
+    aiKicker: "AI Learning Library",
+    aiTitle: "How I am learning to work with AI.",
+    aiBody:
+      "A growing library for business research, operations, communication, and personal productivity — including my ongoing exploration of AI-assisted interactive web experiences.",
+    aiOneTitle: "AI for career competitiveness",
+    aiOneBody:
+      "Certificate-backed learning on how AI changes workplace skills, decision speed, and personal productivity.",
+    aiTwoTitle: "Data-aware business research",
+    aiTwoBody:
+      "Combining SPSS, Bloomberg, market materials, and AI-assisted reading to structure messy information faster.",
+    aiThreeTitle: "AI-supported operations",
+    aiThreeBody:
+      "Using AI thinking to write cleaner SOPs, summarize cross-team issues, and turn repetitive workflows into checkable systems.",
+    aiFourTitle: "Visual communication",
+    aiFourBody:
+      "Applying Canva, video editing, and AI-assisted storytelling to make business ideas easier to understand.",
+    aiFiveTitle: "Interactive web exploration",
+    aiFiveBody: "Exploring how AI-assisted interaction design can make information feel more intuitive, engaging, and memorable.",
+    aiFiveCta: "Open the interactive experience",
+  },
+  zh: {
+    navIntro: "简介",
+    navTimeline: "时间轴",
+    navAi: "AI 学习库",
+    langLabel: "中",
+    heroPill: "商业开发 · 商务运营 · 客户增长",
+    heroLine: "将不可能变为可能。",
+    heroBody:
+      "我连接客户需求、商业流程与跨部门执行：从续保分析和方案适配，到供应商准入、合同及消费者端运营，我擅长把复杂事项梳理清楚，推动商业合作与客户体验持续向前。",
+    contactPhone: "电话",
+    contactEmail: "邮箱",
+    contactWechat: "微信",
+    explore: "查看时间轴",
+    factOne: "香港大学 市场营销硕士",
+    factTwo: "客户导向 · 推进落地",
+    factThree: "GPA 3.88 / 一等荣誉",
+    tagDetail: "注重细节",
+    tagAi: "AI 学习者",
+    tagResilient: "有韧性",
+    tagPersistent: "坚持",
+    portraitCaption: "关注细节。理解人。推进结果。",
+    timelineKicker: "左侧教育与研究 · 右侧商业开发实践",
+    timelineTitle: "围绕客户增长、商业洞察与执行推进的时间轴。",
+    timelineBody:
+      "从商业开发、运营协作、客户服务到研究实践，我持续锻炼理解需求、梳理机会、协同资源并推动合作落地的能力。",
+    tagEducation: "教育",
+    tagOperations: "运营",
+    tagCampus: "校内",
+    tagResearch: "研究",
+    tagInvestment: "投资",
+    tagEvent: "活动营销",
+    tagInsurance: "商业开发",
+    tagBanking: "银行",
+    courseLabel: "代表课程",
+    hkuTitle: "香港大学",
+    hkuDesc: "市场营销硕士",
+    taipingTitle: "中国太平",
+    taipingRole: "商业开发实习生",
+    taipingOne: "撰写 10 家分出公司的续保资料分析报告初稿，审阅分保条及经纪人资料包，围绕大额赔案变动、赔付组合、合约、盈利表现及风险架构梳理关键信息，为市场核保判断续保条件提供支持。",
+    taipingTwo: "结合比例及非比例再保险的产品特点，分析不同客户的风险结构、业务需求与方案适配方向，支持续保方案评估及商业合作推进；同步完成 25+ 笔新签及续转业务的信息校验与系统建档。",
+        teslaTitle: "特斯拉",
+    teslaRole: "商务运营实习生",
+    teslaOne: "围绕新店开业、闭店及门店服务调整，负责消费者端线上门店信息配置与校验，覆盖门店地址、营业状态、地理围栏及服务功能，保障线上展示信息与线下实际运营同步。",
+    teslaTwo: "创建 100+ 供应商代码，梳理供应商准入材料与审批节点，协同法务、财务推进审批流程；完善实习生运营 SOP，降低交接与重复沟通成本。",
+    teslaThree: "支持特斯拉各类门店及充电业务的合同管理，完成 BD 签署合同的核验、盖章、归档与系统录入，日均处理 30+ 份材料。",
+    lnTitle: "香港岭南大学",
+    lnDesc: "工商管理 - 风险与保险管理本科，GPA 3.88/4.0，一等荣誉学位",
+    lnOne: "获得 APEC、香港特别行政区政府、AR 基金会、HKCGI 基金会等奖学金。",
+    lnTwo: "担任商科课程、运营风险管理及师生咨询相关学生代表。",
+    campusTitle: "岭南大学",
+    campusRole: "本科商科课程委员会校内实习",
+    campusOne: "收集商学院学生对课程及教师的反馈，整理为可视化数据与问题清单，并在师生沟通会议中汇报。",
+    campusTwo: "协助 ESG 再造纸工坊活动落地，参与活动流程设计、海报制作与传播支持，并协助报名、资源协调和现场执行。",
+    posterCta: "点击查看 ESG 海报",
+    researchTitle: "学术研究",
+    researchRole: "消费者行为研究实习生",
+    researchOne: "参与“量与质量的消费决策平衡”校园线下实验，协助问卷设计、受访者招募与现场施测，支持收集 500+ 份样本；实验考察消费者在“低价大份”与“高价小份”之间的选择权衡。",
+    researchTwo: "协助开展男性消费行为影响因素实验，按导师既定实验方案完成问卷施测与数据整理，并检索相关学术文献，为后续研究分析提供支持。",
+    orientTitle: "上海东方证券总部",
+    orientRole: "私募基金项目组实习生",
+    orientOne: "参与东证跟踪的 2 家标的企业共 4 次尽职调查，收集并整理企业及行业资料，围绕商业模式、行业地位、竞争格局、经营表现及核心风险提炼关键信息。",
+    orientTwo: "将 50+ 页尽调会议纪要整理为 10 页投资摘要，并维护 7 家投后企业台账及 10+ 份投后管理、基金运营报告，支持团队快速定位企业动态与后续跟进事项。",
+    ccbTitle: "中国建设银行",
+    ccbRole: "服务实习生",
+    ccbOne: "协助客户分流、业务咨询、材料预审、身份核验及开户基础流程，在合规要求下提升柜面服务衔接效率。",
+    ccbTwo: "结合资产配置、定期存款到期及养老保障等需求识别银保机会，并向保险团队转介潜在客户。",
+    hkubspaTitle: "香港大学经管学院研究生暨校友会 HKUBSPA",
+    hkubspaRole: "活动策划与传播执行",
+    hkubspaOne: "面向近 200 名即将赴港的内地研究生，参与策划“薄扶林道物语”新生见面会；以“新手村”为主题概念，将“资源包、任务解锁、生活地图”等元素用于活动预热与传播表达。",
+    hkubspaTwo: "在线下破冰环节中，借鉴像素游戏的任务打卡形式，组织 10 个小组完成 6 个互动打卡点；独立策划其中 1 个点位活动，并负责海报制作、社群宣传、报名通知及前期物料和后勤准备。",
+    aiKicker: "AI 学习库",
+    aiTitle: "我如何学习与 AI 协作。",
+    aiBody:
+      "这是一个面向商业研究、运营协作、沟通表达与个人效率的 AI 学习版块；我也会持续探索由 AI 辅助构建的交互式网页体验。",
+    aiOneTitle: "AI 与职业竞争力",
+    aiOneBody: "围绕 AI 如何改变职场技能、决策速度与个人效率进行证书化学习。",
+    aiTwoTitle: "数据意识与商业研究",
+    aiTwoBody: "结合 SPSS、Bloomberg、市场资料与 AI 辅助阅读，更快整理复杂信息。",
+    aiThreeTitle: "AI 支持运营协作",
+    aiThreeBody: "用 AI 思维写出更清晰的 SOP、总结跨团队问题，并把重复流程变成可检查系统。",
+    aiFourTitle: "视觉化沟通",
+    aiFourBody: "结合 Canva、剪映与 AI 辅助叙事，让商业想法更容易被理解。",
+    aiFiveTitle: "交互式网页探索",
+    aiFiveBody: "持续探索 AI 辅助下的交互式网页设计，让信息呈现更直观、更有参与感，也更容易被记住。",
+    aiFiveCta: "打开互动体验",
+  },
+};
+
+
+/* Content model: translation keys preserve existing bilingual, quantified experience.
+   Add image URLs to media fields; each chapter owns its own content. */
+const books=[
+{id:"about",en:"About Me",zh:"关于我",color:"#536353",h:310,intro:["A curiosity about people, a respect for detail.","对人的关注，对细节的尊重。"]},
+{id:"education",en:"Educational Journey",zh:"教育旅程",color:"#77634b",h:345,timeline:true,intro:["Learning to connect marketing, risk and business decisions.","在市场营销、风险管理与商业决策之间建立联系。"]},
+{id:"career",en:"Career Footprints",zh:"职场足迹",color:"#3f5059",h:330,timeline:true,intro:["Different industries, one consistent interest in turning insight into action.","在不同的行业实践中，将洞察转化为行动。"]},
+{id:"campus",en:"Campus Stage",zh:"校园舞台",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
+{id:"research",en:"Research & Projects",zh:"研究与项目",color:"#4b5850",h:350,timeline:true,intro:["Asking better questions before reaching conclusions.","在得出结论之前，先提出更好的问题。"]},
+{id:"toolkit",en:"Toolkit",zh:"工具箱",color:"#6b6254",h:300,intro:["Methods and tools for thoughtful execution.","支持思考与执行的方法和工具。"]},
+{id:"reflection",en:"My Reflection",zh:"我的思考",color:"#544c5b",h:325,intro:["Notes on learning, service and long-term value.","关于学习、服务与长期价值的笔记。"]},
+{id:"leisure",en:"Leisure Moments",zh:"闲时碎片",color:"#65694e",h:310,intro:["A quieter space beyond work and study.","工作与学习之外的留白。"]},
+{id:"contact",en:"Contact",zh:"来信",color:"#745c43",h:290,intro:["Thank you for reading. I look forward to connecting.","感谢阅读，期待与你交流。"]}
+];
+const records={
+ education:[
+ {title:"hkuTitle",role:"hkuDesc",date:"2026.08 – 2027.07 (expected)",courses:["Digital Marketing","AI, Algorithms, and Online Markets","Branding Strategy","Platform Business Models and the Sharing Economy","Advertising and Integrated Marketing Communication","Applied Marketing Research and Metrics","Consumer Insights","Marketing Strategy Simulation","Python for Business Analytics"],slot:["Campus / academic work","校园 / 学术成果"]},
+ {title:"lnTitle",role:"lnDesc",date:"2022.09 – 2026.06",body:["lnOne"],courses:["Marketing Management","Actuarial Science","Operational Management","Information System Management","Strategic Management","Organisational Behaviour","Personal Risk and Financial Planning"],slot:["Scholarships / graduation","奖学金 / 毕业照片"]}],
+ career:[
+ {title:"taipingTitle",role:"taipingRole",date:"2026.08.24 – Present",body:["taipingOne","taipingTwo"],slot:["Approved work photo / anonymized material","获准公开的工作照片 / 脱敏材料"]},
+ {title:"teslaTitle",role:"teslaRole",date:"2026.05.18 – 2026.08.14",body:["teslaOne","teslaTwo","teslaThree"],slot:["Work photo / process illustration","工作照片 / 流程示意"]},
+ {title:"ccbTitle",role:"ccbRole",date:"2025.07.30 – 2025.08.31",body:["ccbOne","ccbTwo"],slot:["Service experience","服务实践照片"]},
+ {title:"orientTitle",role:"orientRole",date:"2025.05.19 – 2025.07.21",body:["orientOne","orientTwo"],slot:["Approved project material","获准公开的项目材料"]}],
+ campus:[
+ {title:"hkubspaTitle",role:"hkubspaRole",date:"2026",body:["hkubspaOne","hkubspaTwo"],slot:["Shanghai welcome event","上海新生见面会"]},
+ {title:"campusTitle",role:"campusRole",date:"2025.09.01 – 2026.06.30",body:["campusOne","campusTwo"],media:"https://huang-chenxi-portfolio.netlify.app/public/lu-ilp-esg-poster.jpg",slot:["ESG workshop poster","ESG 工坊海报"]},
+ {title:["Student representation","学生代表"],date:"2022.09 – 2026.06",body:["lnTwo"],slot:["Committee / campus activities","委员会 / 校园活动"]}],
+ research:[{title:"researchTitle",role:"researchRole",date:"2025.02.10 – 2025.08.31",body:["researchOne","researchTwo"],slot:["Anonymized questionnaire / visualization","脱敏问卷 / 数据可视化"]}],
+ about:[{title:["A personal preface","人物序章"],body:[["I enjoy understanding what people need and how small details affect their experience. My studies in marketing and risk management, together with internships in commercial development, operations and service, have given me different ways to approach the same question: how can a business create useful value and follow through?","我喜欢了解他人的需求，也关注细节如何影响他们的体验。市场营销与风险管理的学习，以及商业开发、商务运营和客户服务的实践，让我从不同角度思考同一个问题：商业如何创造真正有用的价值，并将它落到实处？"]],slot:["Personal portrait","个人肖像"]},{title:["Beyond the résumé","简历之外"],body:[["I hope to keep learning through conversations, research and practical experience.","我希望通过沟通、研究与实践不断学习。"]],slot:["Personal atmosphere photograph","个人氛围照片"]}],
+ reflection:[{title:["From details to value","从细节到价值"],body:[["A task is not only a process to complete; it is also a chance to understand the needs behind it.","一项任务不仅是需要完成的流程，也是理解其背后需求的机会。"]],slot:["Reading notes","阅读笔记"]},{title:["Business and trust","商业与信任"],body:[["I am interested in how businesses balance immediate outcomes with the relationships and risk decisions that sustain them over time.","我关注企业如何在短期成果与长期客户关系、风险决策之间取得平衡。"]],slot:["Industry notes","行业思考笔记"]}],
+ leisure:[{title:["Travel & everyday observations","旅行与日常观察"],body:[["A space for photographs and small stories beyond the professional journey.","留给旅途照片与职业旅程之外的小故事。"]],slot:["Travel photograph","旅行照片"]},{title:["Quiet moments","日常留白"],slot:["Everyday photograph","生活照片"]}]
+};
+let language="en";
+const t=x=>Array.isArray(x)?x[language==="zh"?1:0]:(translations[language][x]??x??"");
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const e=x=>esc(t(x));
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const cover=document.querySelector("#intro"),shelf=document.querySelector("#bookshelf"),chapter=document.querySelector("#chapter");
+const back=()=>'<a class="back-book" href="?view=bookshelf">▥ &nbsp; Back to Bookshelf</a>';
+function renderShelf(){
+ shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–09</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Nine volumes, each a different part of my journey. Select a spine to begin reading.","九本书，九段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><div class="shelf-row">'+books.map((b,i)=>'<a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+';--h:'+b.h+'px"><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
+}
+function story(r){
+ const media=r.media?'<img src="'+esc(r.media)+'" alt="'+e(r.slot)+'" loading="lazy" decoding="async">':'<div class="image-slot">'+e(r.slot||["Image space","图片预留"])+'</div>';
+ return '<article class="story reveal"><div>'+(r.date?'<div class="date">'+esc(r.date)+'</div>':'')+'<h2>'+e(r.title)+'</h2>'+(r.role?'<p class="role">'+e(r.role)+'</p>':'')+(r.body||[]).map(p=>'<p>'+e(p)+'</p>').join("")+(r.courses?'<p class="role">'+e("courseLabel")+'</p><div class="course-cluster">'+r.courses.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'</div><figure class="story-media">'+media+'<figcaption>'+e(r.slot||["Image space","图片预留"])+'</figcaption></figure></article>';
+}
+function toolkit(){
+ const groups=[{title:["Business research & analytics","商业研究与数据分析"],body:["aiTwoBody",["Python for Business Analytics · SPSS · Bloomberg","Python 商业分析 · SPSS · Bloomberg"]]},{title:["Operations & professional knowledge","运营与专业知识"],body:["aiThreeBody",["Marketing · risk and insurance management · reinsurance","市场营销 · 风险与保险管理 · 再保险"]]},{title:["Visual communication","视觉沟通"],body:["aiFourBody"]},{title:["AI learning","AI 学习"],body:["aiOneBody","aiFiveBody"],link:"https://cat-campaign.netlify.app"},{title:["Languages","语言"],body:[["Chinese / English","中文 / 英文"]]}];
+ return '<div class="tool-grid">'+groups.map(g=>'<article class="tool-card reveal"><h2>'+e(g.title)+'</h2>'+g.body.map(p=>'<p>'+e(p)+'</p>').join("")+(g.link?'<a href="'+g.link+'" target="_blank" rel="noopener">'+e("aiFiveCta")+'</a>':'')+'</article>').join("")+'</div>';
+}
+function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div><figure class="story-media"><div class="image-slot">'+e(["Personal note / photograph","个人留言 / 照片"])+'</div></figure></article>'}
+function renderChapter(b){
+ chapter.className="chapter"+(b.timeline?" timeline":"");
+ chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 09</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="toolkit"?toolkit():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back()+'</footer>';
+}
+function animateChapter(){
+ if(motion.matches||!window.gsap)return;
+ gsap.from(chapter.querySelector(".chapter-heading"),{opacity:0,x:12,duration:.45,ease:"power2.out"});
+ if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting){gsap.from(v.target,{opacity:.25,y:15,duration:.55,ease:"power2.out"});obs.unobserve(v.target)}})},{threshold:.12});chapter.querySelectorAll(".reveal").forEach(x=>obs.observe(x));}
+}
+function route({focus=false,scroll=true}={}){
+ const q=new URLSearchParams(location.search),b=books.find(b=>b.id===q.get("chapter"));
+ cover.hidden=!!b;shelf.hidden=!!b;chapter.hidden=!b;
+ if(b){renderChapter(b);document.title=b.en+" | Chenxi Huang";if(scroll)window.scrollTo({top:0,behavior:"instant"});if(focus)chapter.querySelector("h1").focus({preventScroll:true});animateChapter();}
+ else{document.title="Chenxi Huang - Portfolio";if(scroll){if(q.get("view")==="bookshelf"){shelf.scrollIntoView({behavior:motion.matches?"instant":"smooth"});if(focus)shelf.querySelector("h2").focus({preventScroll:true});}else window.scrollTo({top:0,behavior:"instant"});}}
+}
+function navigate(url){history.pushState({}, "",url);route({focus:true});}
+document.addEventListener("click",ev=>{
+ const a=ev.target.closest(".book-spine,.back-book,.explore-action,.logo");if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
+ ev.preventDefault();
+ const url=a.classList.contains("explore-action")?"?view=bookshelf":a.classList.contains("logo")?location.pathname:a.getAttribute("href");
+ if(a.classList.contains("book-spine")&&!motion.matches&&matchMedia("(pointer:coarse)").matches){a.classList.add("is-opening");setTimeout(()=>{a.classList.remove("is-opening");navigate(url)},380);}else navigate(url);
+});
+window.addEventListener("popstate",()=>route());
+function applyLanguage(){
+ document.documentElement.lang=language==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-i18n]").forEach(n=>{const key=n.dataset.i18n;if(key==="explore")n.textContent=e(["Explore the bookshelf","探索书架"]);else if(translations[language][key])n.textContent=t(key)});
+ renderShelf();route({scroll:false});
+}
+document.querySelector(".lang-toggle").addEventListener("click",()=>{language=language==="en"?"zh":"en";applyLanguage()});
+document.querySelectorAll(".typing-name .word").forEach(w=>{w.replaceChildren(...Array.from(w.dataset.word||"").map(c=>{const s=document.createElement("span");s.className="letter";s.textContent=c;return s}))});
+applyLanguage();route();
