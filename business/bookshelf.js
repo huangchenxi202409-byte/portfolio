@@ -283,14 +283,42 @@ chapter.addEventListener("click",ev=>{
  ev.preventDefault();const img=lightbox.querySelector("img");img.src=link.href;img.alt=link.querySelector("img").alt;lightbox.showModal();
 });
 chapter.addEventListener("toggle",ev=>{const d=ev.target;if(d.matches(".cat-preview")&&d.open&&!d.querySelector("iframe")){const frame=document.createElement("iframe");frame.src="https://cat-campaign.netlify.app";frame.title="Interactive cat experiment";frame.loading="lazy";frame.referrerPolicy="no-referrer";d.append(frame)}},true);
+/* Scroll-linked image drift, limited to visible images and disabled for reduced motion. */
+let revealObserver=null;
+let photoObserver=null;
+let visiblePhotos=new Set();
+let scrollFrame=0;
+function updatePhotoDrift(){
+ scrollFrame=0;
+ if(motion.matches||chapter.hidden)return;
+ const center=window.innerHeight/2;
+ visiblePhotos.forEach(el=>{const r=el.getBoundingClientRect();const offset=Math.max(-7,Math.min(7,(r.top+r.height/2-center)*.018));el.style.setProperty("--photo-drift",offset+"px")});
+}
+function requestPhotoDrift(){if(!scrollFrame&&visiblePhotos.size&&!motion.matches)scrollFrame=requestAnimationFrame(updatePhotoDrift)}
+window.addEventListener("scroll",requestPhotoDrift,{passive:true});
+window.addEventListener("resize",requestPhotoDrift,{passive:true});
+function clearReadingMotion(){revealObserver?.disconnect();photoObserver?.disconnect();visiblePhotos.clear();if(scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=0;}chapter.querySelectorAll(".photo-preview").forEach(el=>el.style.removeProperty("--photo-drift"));}
+motion.addEventListener?.("change",()=>{clearReadingMotion();if(!motion.matches&&!chapter.hidden)animateChapter()});
+/* Missing local assets never display a broken icon or activate the preview. */
+function photoUnavailable(img){
+ const link=img.closest(".photo-preview");if(!link)return;
+ const note=document.createElement("span");note.className="photo-unavailable";note.textContent=t(["Photograph awaiting upload","照片待上传"]);link.replaceWith(note);
+}
+chapter.addEventListener("error",ev=>{if(ev.target.matches?.(".photo-preview img"))photoUnavailable(ev.target)},true);
 function animateChapter(){
- if(motion.matches||!window.gsap)return;
+ clearReadingMotion();
+ if(motion.matches)return;
+ if("IntersectionObserver" in window){
+  photoObserver=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting)visiblePhotos.add(v.target);else{visiblePhotos.delete(v.target);v.target.style.removeProperty("--photo-drift")}});requestPhotoDrift()},{rootMargin:"40px"});
+  chapter.querySelectorAll(".photo-preview").forEach(x=>photoObserver.observe(x));
+ }
+ if(!window.gsap)return;
  gsap.from(chapter.querySelector(".chapter-heading"),{opacity:0,x:12,duration:.45,ease:"power2.out"});
- if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting){gsap.from(v.target,{opacity:.35,y:12,duration:.48+(Array.from(chapter.querySelectorAll(".reveal")).indexOf(v.target)%3)*.09,ease:"power2.out"});obs.unobserve(v.target)}})},{threshold:.12});chapter.querySelectorAll(".reveal").forEach(x=>obs.observe(x));}
+ if("IntersectionObserver" in window){const obs=revealObserver=new IntersectionObserver(entries=>{entries.forEach(v=>{if(v.isIntersecting){gsap.from(v.target,{opacity:.35,y:12,duration:.48+(Array.from(chapter.querySelectorAll(".reveal")).indexOf(v.target)%3)*.09,ease:"power2.out"});obs.unobserve(v.target)}})},{threshold:.12});chapter.querySelectorAll(".reveal").forEach(x=>obs.observe(x));}
 }
 function route({focus=false,scroll=true}={}){
  const q=new URLSearchParams(location.search),b=books.find(b=>b.id===q.get("chapter"));
- cover.hidden=!!b;shelf.hidden=!!b;chapter.hidden=!b;
+ clearReadingMotion();cover.hidden=!!b;shelf.hidden=!!b;chapter.hidden=!b;
  if(b){renderChapter(b);document.title=b.en+" | Chenxi Huang";if(scroll)window.scrollTo({top:0,behavior:"instant"});if(focus)chapter.querySelector("h1").focus({preventScroll:true});animateChapter();}
  else{document.title="Chenxi Huang - Portfolio";if(scroll){if(q.get("view")==="bookshelf"){shelf.scrollIntoView({behavior:motion.matches?"instant":"smooth"});if(focus)shelf.querySelector("h2").focus({preventScroll:true});}else window.scrollTo({top:0,behavior:"instant"});}}
 }
