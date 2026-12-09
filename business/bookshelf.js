@@ -227,7 +227,7 @@ const records={
 };
 
 /* Editorial content and photo mapping. Keep undated roles undated rather than inventing dates. */
-const photo=n=>"assets/photos/photo-"+String(n).padStart(2,"0")+".jpg";
+const photo=n=>"assets/photos/"+n+".JPG";
 records.education.push({title:["Beta Gamma Sigma","Beta Gamma Sigma 国际商业荣誉学会"],role:["Student representative","学生代表"]});
 records.career.forEach(r=>{delete r.slot;if(r.title==="teslaTitle"){r.photos=[8];r.slot=["Tesla internship memories","特斯拉实习纪念"];}});
 records.about=records.about.slice(0,1);
@@ -256,7 +256,7 @@ function renderShelf(){
 }
 function story(r){
  const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
- const media=urls.length?'<figure class="story-media photo-gallery">'+urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("")+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':r.slot?'<figure class="story-media"><div class="image-slot">'+e(r.slot)+'</div></figure>':'';
+ const media=urls.length?'<figure class="story-media photo-gallery">'+urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("")+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'';
  const paragraphs=(r.body||[]).map(p=>'<p>'+e(p)+'</p>');
  const long=paragraphs.length>1&&t((r.body||[])[0]).length>140;
  const body=long?paragraphs[0]+'<details class="read-more"><summary>'+e(["Continue reading","继续阅读"])+'</summary>'+paragraphs.slice(1).join("")+'</details>':paragraphs.join("");
@@ -301,8 +301,7 @@ function clearReadingMotion(){revealObserver?.disconnect();photoObserver?.discon
 motion.addEventListener?.("change",()=>{clearReadingMotion();if(!motion.matches&&!chapter.hidden)animateChapter()});
 /* Missing local assets never display a broken icon or activate the preview. */
 function photoUnavailable(img){
- const link=img.closest(".photo-preview");if(!link)return;
- const note=document.createElement("span");note.className="photo-unavailable";note.textContent=t(["Photograph awaiting upload","照片待上传"]);link.replaceWith(note);
+ const media=img.closest(".story-media");if(media)media.remove();
 }
 chapter.addEventListener("error",ev=>{if(ev.target.matches?.(".photo-preview img"))photoUnavailable(ev.target)},true);
 function animateChapter(){
