@@ -5,7 +5,10 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
 .topbar{background:#202822;backdrop-filter:none}.logo{background:#49564b;box-shadow:none}.tabs{visibility:hidden}
 .typing-name .letter{animation:none;opacity:1;transform:none}.typing-name::after{visibility:hidden;animation:none}
 .typing-name .gradient-word .letter{background:none;color:#c3b08a}
-.tag,.explore-action,.contact-chip,.contact-popover,.logo{animation:none!important;box-shadow:none!important}
+.tag,.explore-action,.contact-chip,.contact-popover,.logo{box-shadow:none!important}
+.explore-action,.contact-chip,.contact-popover,.logo{animation:none!important}
+/* Restore the cover's original floating keyword bubbles and staggered timing. */
+@media(prefers-reduced-motion:reduce){.intro-view .floating-tags .tag{animation:none!important;transform:none!important}}
 .tag{background:#303a32;color:#e5d9bf;border-color:#ffffff28}.contact-chip,.contact-popover{background:#343e35;border-color:#ffffff30}.contact-chip svg{background:#ffffff12;color:#e7dcc7}
 .portrait-panel::after{background:linear-gradient(180deg,transparent 65%,#202822b0)}
 [hidden]{display:none!important}
