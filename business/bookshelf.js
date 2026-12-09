@@ -230,6 +230,7 @@ const records={
 const photo=n=>"assets/photos/"+n+".JPG";
 records.education.push({title:["Beta Gamma Sigma","Beta Gamma Sigma 国际商业荣誉学会"],role:["Student representative","学生代表"]});
 records.education[1].photos=[1,2,3,4];
+records.education[1].gallery="graduation";
 records.education[1].slot=["Lingnan University graduation memories","岭南大学毕业照合集"];
 records.career.forEach(r=>{delete r.slot;if(r.title==="teslaTitle"){r.photos=[8];r.slot=["Tesla internship memories","特斯拉实习纪念"];}});
 records.about=records.about.slice(0,1);
@@ -258,7 +259,8 @@ function renderShelf(){
 }
 function story(r){
  const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
- const media=urls.length?'<figure class="story-media photo-gallery">'+urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("")+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'';
+ const photoLinks=urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("");
+ const media=urls.length?(r.gallery==="graduation"?'<figure class="story-media photo-gallery graduation-gallery"><div class="graduation-frame"><div class="graduation-track">'+photoLinks+photoLinks+'</div></div><figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'<figure class="story-media photo-gallery">'+photoLinks+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>'):'';
  const paragraphs=(r.body||[]).map(p=>'<p>'+e(p)+'</p>');
  const long=paragraphs.length>1&&t((r.body||[])[0]).length>140;
  const body=long?paragraphs[0]+'<details class="read-more"><summary>'+e(["Continue reading","继续阅读"])+'</summary>'+paragraphs.slice(1).join("")+'</details>':paragraphs.join("");
