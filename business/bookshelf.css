@@ -95,3 +95,54 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
 .photo-preview{transform:translate3d(0,var(--photo-drift,0px),0)}
 .photo-unavailable{display:grid;place-items:center;min-height:110px;padding:15px;background:#e9e3d7;border:1px solid #d3cbbb;color:#6c6253;font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){.photo-preview{transform:none!important}}
+
+
+/* Compact photo treatment and a single framed graduation carousel. */
+.story-media{
+  justify-self:end;
+  max-width:min(100%,320px);
+}
+.story-media img{
+  max-height:250px;
+  object-fit:contain;
+}
+.graduation-gallery{
+  display:block;
+  max-width:min(100%,340px);
+}
+.graduation-frame{
+  aspect-ratio:4/3;
+  background:#ded6c8;
+  border:10px solid #fffaf1;
+  box-shadow:0 3px 0 #c1b5a2,0 12px 24px #45382c2b;
+  overflow:hidden;
+}
+.graduation-track{
+  display:flex;
+  height:100%;
+  width:max-content;
+  animation:graduation-slide 24s linear infinite;
+}
+.graduation-track .photo-preview{
+  display:block;
+  flex:0 0 320px;
+  height:100%;
+}
+.graduation-track .photo-preview img{
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  width:100%;
+}
+.graduation-gallery figcaption{margin-top:10px}
+@keyframes graduation-slide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:760px){
+  .story-media,.graduation-gallery{justify-self:start;max-width:min(100%,300px)}
+  .graduation-track .photo-preview{flex-basis:280px}
+}
+@media(prefers-reduced-motion:reduce){
+  .graduation-track{animation:none}
+}
