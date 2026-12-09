@@ -47,3 +47,16 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
 .chapter-footer{max-width:1000px;margin:50px auto 0;display:flex;justify-content:flex-end;position:sticky;bottom:16px;pointer-events:none}.chapter-footer a{pointer-events:auto}
 @media(max-width:760px){.shelf-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 3px 0;border:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 258px,#604535 258px,#604535 278px);grid-auto-rows:278px;align-items:start}.book-spine{height:250px;margin-top:8px}.shelf-frame{padding:8px;border-width:8px}.spine-title{font-size:12px}.spine-zh{font-size:11px}.story{grid-template-columns:1fr}.tool-grid{grid-template-columns:1fr}.chapter-footer{bottom:10px}.bookshelf,.chapter{scroll-margin-top:78px}}
 @media(prefers-reduced-motion:reduce){.book-spine,.book-spine:hover,.book-spine.is-opening,.tool-card:hover{transform:none!important;transition:none!important}.chapter-footer{position:static}}
+
+/* Explicit cover bubble motion; independent of legacy animation declarations. */
+@keyframes coverBubbleDrift {
+  0%,100% { transform: translate3d(0,5px,0) rotate(-1deg); }
+  50% { transform: translate3d(8px,-17px,0) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #intro .floating-tags .tag { animation: coverBubbleDrift 5s ease-in-out infinite !important; animation-play-state: running !important; }
+  #intro .floating-tags .tag-two { animation-delay: -1.2s !important; }
+  #intro .floating-tags .tag-three { animation-delay: -2.1s !important; }
+  #intro .floating-tags .tag-four { animation-delay: -3s !important; }
+  #intro .floating-tags .tag-five { animation-delay: -.6s !important; }
+}
