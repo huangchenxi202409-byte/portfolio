@@ -97,35 +97,45 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
 @media(prefers-reduced-motion:reduce){.photo-preview{transform:none!important}}
 
 
-/* Compact photo treatment and a single framed graduation carousel. */
+/* Editorial photograph treatment: fewer, larger images with an intentional paper-frame rhythm. */
 .story-media{
   justify-self:end;
-  max-width:min(100%,320px);
+  max-width:min(100%,430px);
+}
+.story-media:not(.graduation-gallery){
+  padding:8px 8px 11px;
+  background:#fffdf8;
+  box-shadow:0 2px 0 #c9beaa,0 12px 26px #45382c24;
 }
 .story-media img{
-  max-height:250px;
+  max-height:340px;
   object-fit:contain;
+}
+.chapter-education .story:has(.graduation-gallery){
+  grid-template-columns:minmax(0,.82fr) minmax(360px,1.18fr);
+  align-items:center;
 }
 .graduation-gallery{
   display:block;
-  max-width:min(100%,340px);
+  justify-self:end;
+  max-width:min(100%,560px);
 }
 .graduation-frame{
   aspect-ratio:4/3;
   background:#ded6c8;
-  border:10px solid #fffaf1;
-  box-shadow:0 3px 0 #c1b5a2,0 12px 24px #45382c2b;
+  border:13px solid #fffaf1;
+  box-shadow:0 3px 0 #c1b5a2,0 16px 32px #45382c38;
   overflow:hidden;
 }
 .graduation-track{
   display:flex;
   height:100%;
   width:max-content;
-  animation:graduation-slide 24s linear infinite;
+  animation:graduation-slide 22s linear infinite;
 }
 .graduation-track .photo-preview{
   display:block;
-  flex:0 0 320px;
+  flex:0 0 530px;
   height:100%;
 }
 .graduation-track .photo-preview img{
@@ -134,14 +144,17 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
   object-fit:cover;
   width:100%;
 }
-.graduation-gallery figcaption{margin-top:10px}
+.graduation-gallery figcaption{margin-top:12px}
 @keyframes graduation-slide{
   from{transform:translateX(0)}
   to{transform:translateX(-50%)}
 }
 @media(max-width:760px){
-  .story-media,.graduation-gallery{justify-self:start;max-width:min(100%,300px)}
-  .graduation-track .photo-preview{flex-basis:280px}
+  .chapter-education .story:has(.graduation-gallery){grid-template-columns:1fr}
+  .story-media,.graduation-gallery{justify-self:start;max-width:min(100%,calc(100vw - 48px))}
+  .story-media img{max-height:320px}
+  .graduation-gallery{max-width:min(100%,430px)}
+  .graduation-track .photo-preview{flex-basis:min(400px,calc(100vw - 74px))}
 }
 @media(prefers-reduced-motion:reduce){
   .graduation-track{animation:none}
