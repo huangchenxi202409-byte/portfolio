@@ -202,7 +202,7 @@ const books=[
 {id:"education",en:"Educational Journey",zh:"教育旅程",color:"#77634b",h:345,timeline:true,intro:["Learning to connect marketing, risk and business decisions.","在市场营销、风险管理与商业决策之间建立联系。"]},
 {id:"career",en:"Career Footprints",zh:"职场足迹",color:"#3f5059",h:330,timeline:true,intro:["Different industries, one consistent interest in turning insight into action.","在不同的行业实践中，将洞察转化为行动。"]},
 {id:"campus",en:"Campus Stories",zh:"校园故事",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
-{id:"research",en:"Research & Projects",zh:"研究与项目",color:"#4b5850",h:350,timeline:true,intro:["Asking better questions before reaching conclusions.","在得出结论之前，先提出更好的问题。"]},
+{id:"research",en:"Research & Competition Notes",zh:"研赛札记",color:"#4b5850",h:350,timeline:true,intro:["Notes from business competitions and student research work.","记录商业竞赛经历与学生研究助理故事。"]},
 {id:"ai-lab",en:"AI Creation Journal",zh:"AI 造物手记",color:"#4f6260",h:335,intro:["A space for AI learning, exploration, and the work I create in collaboration with AI.","记录 AI 学习探索，也收录我与 AI 协作完成的作品。"]},
 {id:"contact",en:"Contact",zh:"来信",color:"#745c43",h:290,intro:["Thank you for reading. I look forward to connecting.","感谢阅读，期待与你交流。"]}
 ];
