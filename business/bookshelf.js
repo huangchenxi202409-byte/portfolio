@@ -203,8 +203,7 @@ const books=[
 {id:"career",en:"Career Footprints",zh:"职场足迹",color:"#3f5059",h:330,timeline:true,intro:["Different industries, one consistent interest in turning insight into action.","在不同的行业实践中，将洞察转化为行动。"]},
 {id:"campus",en:"Campus Stories",zh:"校园故事",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
 {id:"research",en:"Research & Projects",zh:"研究与项目",color:"#4b5850",h:350,timeline:true,intro:["Asking better questions before reaching conclusions.","在得出结论之前，先提出更好的问题。"]},
-{id:"portfolio",en:"Portfolio",zh:"作品选集",color:"#795e48",h:320,intro:["Selected work, from an idea to something tangible.","从创意到实际产出的作品选集。"]},
-{id:"ai-lab",en:"AI Lab",zh:"AI 学习研究室",color:"#4f6260",h:335,intro:["A space to learn, experiment and build with AI.","一个学习、探索与实践 AI 的空间。"]},
+{id:"ai-lab",en:"AI Creation Journal",zh:"AI 造物手记",color:"#4f6260",h:335,intro:["A space for AI learning, exploration, and the work I create in collaboration with AI.","记录 AI 学习探索，也收录我与 AI 协作完成的作品。"]},
 {id:"contact",en:"Contact",zh:"来信",color:"#745c43",h:290,intro:["Thank you for reading. I look forward to connecting.","感谢阅读，期待与你交流。"]}
 ];
 const records={
@@ -256,7 +255,7 @@ const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const cover=document.querySelector("#intro"),shelf=document.querySelector("#bookshelf"),chapter=document.querySelector("#chapter");
 const back=id=>'<a class="back-book" href="?view=bookshelf&return='+esc(id)+'">▥ &nbsp; Back to Bookshelf</a>';
 function renderShelf(){
- shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–08</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Eight volumes, each a different part of my journey. Select a spine to begin reading.","八本书，八段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><button class="shelf-sound" type="button" aria-pressed="false" aria-label="'+e(["Enable page sound","开启翻页声音"])+'" title="'+e(["Sound is muted","声音默认静音"])+'">♩</button><div class="shelf-row">'+books.map((b,i)=>'<div class="book-volume" style="--h:'+b.h+'px;--float-delay:-'+(i*1.13+0.4).toFixed(2)+'s"><a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+'"><span class="book-top" aria-hidden="true"></span><span class="book-fore-edge" aria-hidden="true"></span><span class="book-bottom" aria-hidden="true"></span><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a></div>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
+ shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–07</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Seven volumes, each a different part of my journey. Select a spine to begin reading.","七本书，七段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><button class="shelf-sound" type="button" aria-pressed="false" aria-label="'+e(["Enable page sound","开启翻页声音"])+'" title="'+e(["Sound is muted","声音默认静音"])+'">♩</button><div class="shelf-row">'+books.map((b,i)=>'<div class="book-volume" style="--h:'+b.h+'px;--float-delay:-'+(i*1.13+0.4).toFixed(2)+'s"><a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+'"><span class="book-top" aria-hidden="true"></span><span class="book-fore-edge" aria-hidden="true"></span><span class="book-bottom" aria-hidden="true"></span><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a></div>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
 }
 function story(r){
  const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
@@ -275,7 +274,7 @@ function aiLab(){
 function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div></article>'}
 function renderChapter(b){
  chapter.className="chapter chapter-"+b.id+(b.timeline?" timeline":"");
- chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 08</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back(b.id)+'</footer>';
+ chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 07</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back(b.id)+'</footer>';
 }
 /* Image preview and opt-in external embed. */
 const lightbox=document.createElement("dialog");
