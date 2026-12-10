@@ -361,7 +361,7 @@ function openBookTransition(a,url){
  const rect=a.getBoundingClientRect(),book=books.find(x=>url.includes("chapter="+x.id)),gs=window.gsap;
  transitionSetup(book,rect);bookTransition.className="book-transition is-active";document.body.classList.add("book-transitioning");playRustle();
  const complete=()=>{resetBookTransition();document.body.classList.remove("book-transitioning");navigate(url);};
- const skip=()=>{transitionTimeline?.progress(1);complete();};
+ const skip=()=>{if(transitionTimeline)transitionTimeline.progress(1);else complete();};
  bookTransition.querySelector(".transition-skip").onclick=skip;
  if(!gs){requestAnimationFrame(()=>bookTransition.classList.add("is-centered"));setTimeout(()=>bookTransition.classList.add("is-open"),300);setTimeout(complete,780);return;}
  const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf");
