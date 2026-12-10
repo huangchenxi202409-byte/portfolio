@@ -254,9 +254,9 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const e=x=>esc(t(x));
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const cover=document.querySelector("#intro"),shelf=document.querySelector("#bookshelf"),chapter=document.querySelector("#chapter");
-const back=()=>'<a class="back-book" href="?view=bookshelf">▥ &nbsp; Back to Bookshelf</a>';
+const back=id=>'<a class="back-book" href="?view=bookshelf&return='+esc(id)+'">▥ &nbsp; Back to Bookshelf</a>';
 function renderShelf(){
- shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–08</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Eight volumes, each a different part of my journey. Select a spine to begin reading.","八本书，八段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><div class="shelf-row">'+books.map((b,i)=>'<a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+';--h:'+b.h+'px"><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
+ shelf.innerHTML='<div class="shelf-heading"><div class="eyeline">The personal library / 01–08</div><h2 tabindex="-1">'+e(["Choose a chapter.","挑选一本书。"])+'</h2><p>'+e(["Eight volumes, each a different part of my journey. Select a spine to begin reading.","八本书，八段不同的旅程。选择一本，开始阅读。"])+'</p></div><div class="shelf-frame"><button class="shelf-sound" type="button" aria-pressed="false" aria-label="'+e(["Enable page sound","开启翻页声音"])+'" title="'+e(["Sound is muted","声音默认静音"])+'">♩</button><div class="shelf-row">'+books.map((b,i)=>'<div class="book-volume" style="--h:'+b.h+'px;--float-delay:-'+(i*1.13+0.4).toFixed(2)+'s"><a class="book-spine" href="?chapter='+b.id+'" aria-label="'+esc(b.en+" / "+b.zh)+'" style="--book:'+b.color+'"><span class="book-top" aria-hidden="true"></span><span class="book-fore-edge" aria-hidden="true"></span><span class="book-bottom" aria-hidden="true"></span><span class="spine-number">'+String(i+1).padStart(2,"0")+'</span><span class="spine-title">'+esc(b.en)+'</span><span class="spine-zh">'+esc(b.zh)+'</span></a></div>').join("")+'</div></div><div class="shelf-footer">'+back()+'</div>';
 }
 function story(r){
  const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
@@ -275,7 +275,7 @@ function aiLab(){
 function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div></article>'}
 function renderChapter(b){
  chapter.className="chapter chapter-"+b.id+(b.timeline?" timeline":"");
- chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 08</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back()+'</footer>';
+ chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 08</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back(b.id)+'</footer>';
 }
 /* Image preview and opt-in external embed. */
 const lightbox=document.createElement("dialog");
@@ -327,12 +327,60 @@ function route({focus=false,scroll=true}={}){
  if(b){renderChapter(b);document.title=b.en+" | Chenxi Huang";if(scroll)window.scrollTo({top:0,behavior:"instant"});if(focus)chapter.querySelector("h1").focus({preventScroll:true});animateChapter();}
  else{document.title="Chenxi Huang - Portfolio";if(scroll){if(q.get("view")==="bookshelf"){shelf.scrollIntoView({behavior:motion.matches?"instant":"smooth"});if(focus)shelf.querySelector("h2").focus({preventScroll:true});}else window.scrollTo({top:0,behavior:"instant"});}}
 }
-function navigate(url){history.pushState({}, "",url);route({focus:true});}
+/* Lightweight page-rustle placeholder: deliberately silent unless the visitor enables it. */
+let shelfSound=false, audioContext=null;
+function playRustle(){
+ if(!shelfSound||motion.matches)return;
+ try{
+  audioContext||=new (window.AudioContext||window.webkitAudioContext)();
+  const buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*.16),audioContext.sampleRate);
+  const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  const source=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
+  filter.type="bandpass";filter.frequency.value=1150;filter.Q.value=.55;gain.gain.setValueAtTime(.0001,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.16);
+  source.buffer=buffer;source.connect(filter).connect(gain).connect(audioContext.destination);source.start();
+ }catch(_){}
+}
+const bookTransition=document.createElement("div");
+bookTransition.className="book-transition";
+bookTransition.innerHTML='<div class="transition-book"><div class="transition-spine"></div><div class="transition-spread"><i class="transition-cover cover-left"></i><i class="transition-pages pages-left"></i><div class="transition-title"></div><i class="transition-pages pages-right"></i><i class="transition-cover cover-right"></i></div></div><button type="button" class="transition-skip" aria-label="Skip book transition">Skip</button>';
+document.body.append(bookTransition);
+let transitionTimer=0;
+function resetBookTransition(){clearTimeout(transitionTimer);bookTransition.className="book-transition";bookTransition.style.removeProperty("--start-x");bookTransition.style.removeProperty("--start-y");bookTransition.style.removeProperty("--start-w");bookTransition.style.removeProperty("--start-h");}
+function openBookTransition(a,url){
+ if(motion.matches){navigate(url);return;}
+ const rect=a.getBoundingClientRect(), book=books.find(x=>url.includes("chapter="+x.id));
+ const spine=bookTransition.querySelector(".transition-spine"), title=bookTransition.querySelector(".transition-title");
+ spine.style.setProperty("--book",book?.color||"#4d5b50");spine.textContent=book?(language==="zh"?book.zh:book.en):"";
+ title.textContent=book?(language==="zh"?book.zh:book.en):"";
+ bookTransition.style.setProperty("--start-x",rect.left+"px");bookTransition.style.setProperty("--start-y",rect.top+"px");bookTransition.style.setProperty("--start-w",rect.width+"px");bookTransition.style.setProperty("--start-h",rect.height+"px");
+ bookTransition.className="book-transition is-active";document.body.classList.add("book-transitioning");playRustle();
+ requestAnimationFrame(()=>bookTransition.classList.add("is-centered"));
+ transitionTimer=setTimeout(()=>bookTransition.classList.add("is-open"),285);
+ const complete=()=>{resetBookTransition();document.body.classList.remove("book-transitioning");navigate(url);};
+ bookTransition.querySelector(".transition-skip").onclick=complete;
+ transitionTimer=setTimeout(complete,720);
+}
+function returnBookTransition(id){
+ if(motion.matches)return;
+ const target=shelf.querySelector('.book-spine[href="?chapter='+id+'"]');if(!target)return;
+ const rect=target.getBoundingClientRect(),book=books.find(x=>x.id===id),spine=bookTransition.querySelector(".transition-spine");
+ spine.style.setProperty("--book",book?.color||"#4d5b50");spine.textContent=book?(language==="zh"?book.zh:book.en):"";
+ bookTransition.style.setProperty("--start-x",rect.left+"px");bookTransition.style.setProperty("--start-y",rect.top+"px");bookTransition.style.setProperty("--start-w",rect.width+"px");bookTransition.style.setProperty("--start-h",rect.height+"px");
+ bookTransition.className="book-transition is-active is-return is-centered is-open";document.body.classList.add("book-transitioning");playRustle();
+ requestAnimationFrame(()=>bookTransition.classList.remove("is-centered","is-open"));
+ transitionTimer=setTimeout(()=>{resetBookTransition();document.body.classList.remove("book-transitioning")},560);
+}
+function navigate(url){
+ history.pushState({}, "",url);route({focus:true});
+ const returnId=new URLSearchParams(url.split("?")[1]||"").get("return");
+ if(returnId)requestAnimationFrame(()=>returnBookTransition(returnId));
+}
 document.addEventListener("click",ev=>{
+ const sound=ev.target.closest(".shelf-sound");if(sound){shelfSound=!shelfSound;sound.setAttribute("aria-pressed",String(shelfSound));sound.setAttribute("aria-label",shelfSound?e(["Disable page sound","关闭翻页声音"]):e(["Enable page sound","开启翻页声音"]));sound.title=shelfSound?e(["Sound on","声音已开启"]):e(["Sound is muted","声音默认静音"]);return;}
  const a=ev.target.closest(".book-spine,.back-book,.explore-action,.logo");if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
  ev.preventDefault();
  const url=a.classList.contains("explore-action")?"?view=bookshelf":a.classList.contains("logo")?location.pathname:a.getAttribute("href");
- if(a.classList.contains("book-spine")&&!motion.matches&&matchMedia("(pointer:coarse)").matches){a.classList.add("is-opening");setTimeout(()=>{a.classList.remove("is-opening");navigate(url)},380);}else navigate(url);
+ if(a.classList.contains("book-spine"))openBookTransition(a,url);else navigate(url);
 });
 window.addEventListener("popstate",()=>route());
 function applyLanguage(){
