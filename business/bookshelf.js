@@ -272,9 +272,29 @@ function aiLab(){
  return '<div class="lab-notes">'+groups.map(g=>'<article class="lab-note reveal"><h2>'+e(g[0])+'</h2><p>'+e(g[1])+'</p></article>').join("")+'</div><section class="lab-experiment reveal"><h2>'+e(["Interactive experiment","交互实验"])+'</h2><p>'+e(["An external interactive cat experience. Load the preview when you are ready, or open the original site in a new tab.","外部猫咪交互体验。你可以按需加载预览，或在新标签页打开原网站。"])+'</p><details class="cat-preview"><summary>'+e(["Load interactive preview","加载交互预览"])+'</summary></details><a class="external-lab" href="https://cat-campaign.netlify.app" target="_blank" rel="noopener noreferrer">'+e(["Open original experiment ↗","打开原作品 ↗"])+'</a></section>';
 }
 function contact(){return '<article class="story reveal"><div><h2>'+e(["Let’s connect.","期待与你交流。"])+'</h2>'+Array.from(document.querySelectorAll(".contact-popover")).map(p=>'<p>'+esc(p.innerText||p.textContent.trim()).replace(/\n/g,"<br>")+'</p>').join("")+'<p><a href="mailto:huangchenxi202409@163.com">'+e(["Send an email","发送邮件"])+'</a></p></div></article>'}
+function readingEntries(b){
+ if(b.id==="ai-lab")return[
+  {title:["Learning & exploration","学习与探索"],role:["AI learning notes","AI 学习笔记"],body:[[t("aiBody"),t("aiBody")],[t("aiOneBody")+" "+t("aiTwoBody")+" "+t("aiThreeBody"),t("aiOneBody")+" "+t("aiTwoBody")+" "+t("aiThreeBody")]]},
+  {title:["AI co-created work","AI 协作作品"],role:["Interactive web exploration","交互网页探索"],body:[["An ongoing collection of projects made in collaboration with AI. The interactive cat experience is one experiment in making information feel intuitive, engaging, and memorable.","持续收录我与 AI 协作完成的作品；猫咪交互网页是一次关于如何让信息更直观、更有参与感、更令人难忘的实验。"]],media:"https://cat-campaign.netlify.app"}
+ ];
+ if(b.id==="contact")return[{title:["Let’s connect.","期待与你交流。"],body:[["I would be glad to connect and exchange ideas.","期待与你交流。"]]}];
+ return records[b.id]||[];
+}
+function readingImages(r){
+ const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
+ return urls.slice(0,2).map((url,i)=>'<a class="photo-preview reading-photo" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("");
+}
+function renderReadingSpread(b,index=0,turn=""){
+ const entries=readingEntries(b),r=entries[index]||entries[0]||{title:b.id,body:[]};
+ const body=(r.body||[]).map(x=>t(x)),pivot=Math.ceil(body.length/2)||1;
+ const left=body.slice(0,pivot),right=body.slice(pivot),photos=readingImages(r);
+ const pageLabel=String(index+1).padStart(2,"0")+" / "+String(entries.length).padStart(2,"0");
+ chapter.dataset.readingBook=b.id;chapter.dataset.readingIndex=String(index);
+ chapter.innerHTML='<div class="reading-stage"><div class="reading-book '+turn+'" style="--cover:'+esc(b.color)+'"><section class="book-page reading-left"><div class="page-head"><span>Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 07</span><span>'+pageLabel+'</span></div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><h2>'+e(r.title)+'</h2>'+(r.role?'<p class="page-role">'+e(r.role)+'</p>':'')+(r.date?'<p class="page-date">'+esc(r.date)+'</p>':'')+'<div class="page-copy">'+left.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+(index>0?'<button class="page-turn page-prev" type="button" data-page="'+(index-1)+'" aria-label="'+e(["Previous story","上一则故事"])+'">‹</button>':'')+'</section><div class="book-gutter" aria-hidden="true"></div><section class="book-page reading-right"><div class="page-head"><span>'+e(["Story notes","故事札记"])+'</span><span>'+pageLabel+'</span></div>'+(photos?'<div class="reading-photos">'+photos+'</div>':'')+'<div class="page-copy">'+(right.length?right:[t(b.intro)]).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+(r.media==="https://cat-campaign.netlify.app"?'<a class="reading-external" href="https://cat-campaign.netlify.app" target="_blank" rel="noopener noreferrer">'+e(["Open interactive work ↗","打开交互作品 ↗"])+'</a>':'')+(index<entries.length-1?'<button class="page-turn page-next" type="button" data-page="'+(index+1)+'" aria-label="'+e(["Next story","下一则故事"])+'">›</button>':'')+'</section></div><footer class="reading-footer">'+back(b.id)+'</footer></div>';
+}
 function renderChapter(b){
  chapter.className="chapter chapter-"+b.id+(b.timeline?" timeline":"");
- chapter.innerHTML='<header class="chapter-heading"><div class="eyeline">Volume '+String(books.indexOf(b)+1).padStart(2,"0")+' / 07</div><h1 tabindex="-1">'+esc(language==="zh"?b.zh:b.en)+'</h1><p>'+e(b.intro)+'</p></header><div class="chapter-content">'+(b.id==="ai-lab"?aiLab():b.id==="contact"?contact():(records[b.id]||[]).map(story).join(""))+'</div><footer class="chapter-footer">'+back(b.id)+'</footer>';
+ renderReadingSpread(b,0);
 }
 /* Image preview and opt-in external embed. */
 const lightbox=document.createElement("dialog");
@@ -284,6 +304,8 @@ document.body.append(lightbox);
 lightbox.querySelector("button").onclick=()=>lightbox.close();
 lightbox.addEventListener("click",ev=>{if(ev.target===lightbox)lightbox.close()});
 chapter.addEventListener("click",ev=>{
+ const turn=ev.target.closest(".page-turn");
+ if(turn){const id=chapter.dataset.readingBook,b=books.find(x=>x.id===id),next=Number(turn.dataset.page);if(b&&Number.isFinite(next)){renderReadingSpread(b,next,turn.classList.contains("page-next")?"is-turn-next":"is-turn-prev");if(!motion.matches&&window.gsap){const spread=chapter.querySelector(".reading-book");gsap.fromTo(spread,{rotationY:turn.classList.contains("page-next")?-2:2,y:4},{rotationY:0,y:0,duration:.34,ease:"sine.out"});} }return;}
  const link=ev.target.closest(".photo-preview");if(!link||ev.ctrlKey||ev.metaKey||!lightbox.showModal)return;
  ev.preventDefault();const img=lightbox.querySelector("img");img.src=link.href;img.alt=link.querySelector("img").alt;lightbox.showModal();
 });
