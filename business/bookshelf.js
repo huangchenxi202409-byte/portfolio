@@ -237,6 +237,7 @@ records.about=records.about.slice(0,1);
 records.campus[0].date="2026.07.19";
 records.campus[0].role=["Event Planning Student Assistant","活动策划学生助手"];
 records.campus[0].photos=[6,7];
+records.campus[0].collage="hku-event";
 records.campus[0].body=[
 ["For nearly 200 incoming mainland postgraduate students, I helped plan the “Pokfulam Road Story” welcome event. The newcomer-village concept brought resource packs, mission unlocks and a life map into promotion and event flow. Senior students shared practical advice on course selection, campus facilities, housing, transport, job hunting and life in Hong Kong.","面向近 200 名即将赴港的内地研究生，参与策划“薄扶林道物语”新生见面会；以“新手村”为主题概念，将“资源包、任务解锁、生活地图”等元素嵌入活动宣传和流程中，并通过学长学姐分享覆盖课程选修、校园设施、租房交通、求职及香港生活等高频议题；"],
 ["Inspired by pixel-game missions, I helped organize ten teams across six interactive check-in points. I independently planned one activity and handled poster production, community promotion, registration notices, materials and logistics.","在线下破冰环节中，借鉴像素游戏的任务打卡形式，协助组织 10 个小组完成 6 个互动打卡点；独立策划其中 1 个点位活动，并负责海报制作、社群宣传、报名通知及前期物料和后勤准备。"]];
@@ -260,7 +261,8 @@ function renderShelf(){
 function story(r){
  const urls=r.photos?r.photos.map(photo):r.media?[r.media]:[];
  const photoLinks=urls.map((url,i)=>'<a class="photo-preview" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.slot||r.title)+'" loading="lazy" decoding="async"></a>').join("");
- const media=urls.length?(r.gallery==="graduation"?'<figure class="story-media photo-gallery graduation-gallery"><div class="graduation-frame"><div class="graduation-track">'+photoLinks+photoLinks+'</div></div><figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'<figure class="story-media photo-gallery">'+photoLinks+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>'):'';
+ const collageLinks=urls.map((url,i)=>'<a class="photo-preview collage-photo collage-photo-'+(i+1)+'" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.title)+'" loading="lazy" decoding="async"></a>').join("");
+ const media=urls.length?(r.collage==="hku-event"?'<figure class="story-media hku-event-collage">'+collageLinks+'</figure>':r.gallery==="graduation"?'<figure class="story-media photo-gallery graduation-gallery"><div class="graduation-frame"><div class="graduation-track">'+photoLinks+photoLinks+'</div></div><figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'<figure class="story-media photo-gallery">'+photoLinks+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>'):'';
  const paragraphs=(r.body||[]).map(p=>'<p>'+e(p)+'</p>');
  const long=paragraphs.length>1&&t((r.body||[])[0]).length>140;
  const body=long?paragraphs[0]+'<details class="read-more"><summary>'+e(["Continue reading","继续阅读"])+'</summary>'+paragraphs.slice(1).join("")+'</details>':paragraphs.join("");
