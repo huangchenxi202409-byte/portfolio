@@ -376,10 +376,10 @@ function openBookTransition(a,url){
   .fromTo(spread,{opacity:0,scaleX:.22,scaleY:.92},{opacity:1,scaleX:1,scaleY:1,duration:.18,ease:"power2.out"},.30)
   .fromTo(leftCover,{rotationY:0,skewY:0},{rotationY:-11,skewY:-.7,duration:.38,ease:"power2.out"},.31)
   .fromTo(rightCover,{rotationY:0,skewY:0},{rotationY:11,skewY:.7,duration:.38,ease:"power2.out"},.31)
-  .fromTo(leftPages,{rotationY:22,skewY:1.8,scaleY:.96},{rotationY:-2,skewY:0,scaleY:1,duration:.34,ease:"back.out(1.12)"},.36)
-  .fromTo(rightPages,{rotationY:-22,skewY:-1.8,scaleY:.96},{rotationY:2,skewY:0,scaleY:1,duration:.34,ease:"back.out(1.12)"},.36)
-  .fromTo(leftLeaves,{rotationY:(i)=>46+i*13,rotationZ:(i)=>-4-i*1.5,skewY:2},{rotationY:0,rotationZ:0,skewY:0,duration:.28,stagger:.055,ease:"sine.out"},.42)
-  .fromTo(rightLeaves,{rotationY:(i)=>-46-i*13,rotationZ:(i)=>4+i*1.5,skewY:-2},{rotationY:0,rotationZ:0,skewY:0,duration:.28,stagger:.055,ease:"sine.out"},.44)
+  .fromTo(leftPages,{rotationY:22,skewY:1.8,scaleY:.96},{rotationY:-2,skewY:0,scaleY:1,duration:.36,ease:"power2.out"},.36)
+  .fromTo(rightPages,{rotationY:-22,skewY:-1.8,scaleY:.96},{rotationY:2,skewY:0,scaleY:1,duration:.36,ease:"power2.out"},.36)
+  .fromTo(leftLeaves,{rotationY:(i)=>46+i*13,rotationZ:(i)=>-4-i*1.5,skewY:2},{rotationY:0,rotationZ:0,skewY:0,duration:.30,stagger:.05,ease:"power1.out"},.42)
+  .fromTo(rightLeaves,{rotationY:(i)=>-46-i*13,rotationZ:(i)=>4+i*1.5,skewY:-2},{rotationY:0,rotationZ:0,skewY:0,duration:.30,stagger:.05,ease:"power1.out"},.44)
   .to(spine,{opacity:0,duration:.14,ease:"power1.out"},.36)
   .to({}, {duration:.08});
 }
