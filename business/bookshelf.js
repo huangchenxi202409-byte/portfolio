@@ -364,16 +364,24 @@ function openBookTransition(a,url){
  const skip=()=>{if(transitionTimeline)transitionTimeline.progress(1);else complete();};
  bookTransition.querySelector(".transition-skip").onclick=skip;
  if(!gs){requestAnimationFrame(()=>bookTransition.classList.add("is-centered"));setTimeout(()=>bookTransition.classList.add("is-open"),300);setTimeout(complete,780);return;}
- const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf");
- gs.set([spine,spread,...leaves],{clearProps:"all"});
+ const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf"),covers=bookTransition.querySelectorAll(".transition-cover"),pages=bookTransition.querySelectorAll(".transition-pages");
+ const leftCover=covers[0],rightCover=covers[1],leftPages=pages[0],rightPages=pages[1],leftLeaves=[leaves[0],leaves[1]],rightLeaves=[leaves[2],leaves[3]];
+ gs.set([spine,spread,...covers,...pages,...leaves],{clearProps:"all"});
+ gs.set([leftCover,leftPages,...leftLeaves],{transformPerspective:1200,transformOrigin:"100% 50%"});
+ gs.set([rightCover,rightPages,...rightLeaves],{transformPerspective:1200,transformOrigin:"0% 50%"});
  transitionTimeline=gs.timeline({onComplete:complete})
   .call(()=>bookTransition.classList.add("is-centered"))
   .to(spine,{y:-8,rotationY:-10,duration:.30,ease:"power3.out"},0)
-  .call(()=>{bookTransition.classList.add("is-open");playRustle()},null,.31)
-  .fromTo(spread,{opacity:0,scaleX:.45},{opacity:1,scaleX:1,duration:.24,ease:"power2.out"},.31)
-  .fromTo(leaves,{rotationY:(i)=>i<2?-18:18,rotationZ:(i)=>i<2?-2:2},{rotationY:0,rotationZ:0,duration:.25,stagger:.045,ease:"sine.out"},.38)
+  .call(()=>{bookTransition.classList.add("is-open");playRustle()},null,.30)
+  .fromTo(spread,{opacity:0,scaleX:.22,scaleY:.92},{opacity:1,scaleX:1,scaleY:1,duration:.18,ease:"power2.out"},.30)
+  .fromTo(leftCover,{rotationY:0,skewY:0},{rotationY:-11,skewY:-.7,duration:.38,ease:"power2.out"},.31)
+  .fromTo(rightCover,{rotationY:0,skewY:0},{rotationY:11,skewY:.7,duration:.38,ease:"power2.out"},.31)
+  .fromTo(leftPages,{rotationY:22,skewY:1.8,scaleY:.96},{rotationY:-2,skewY:0,scaleY:1,duration:.34,ease:"back.out(1.12)"},.36)
+  .fromTo(rightPages,{rotationY:-22,skewY:-1.8,scaleY:.96},{rotationY:2,skewY:0,scaleY:1,duration:.34,ease:"back.out(1.12)"},.36)
+  .fromTo(leftLeaves,{rotationY:(i)=>46+i*13,rotationZ:(i)=>-4-i*1.5,skewY:2},{rotationY:0,rotationZ:0,skewY:0,duration:.28,stagger:.055,ease:"sine.out"},.42)
+  .fromTo(rightLeaves,{rotationY:(i)=>-46-i*13,rotationZ:(i)=>4+i*1.5,skewY:-2},{rotationY:0,rotationZ:0,skewY:0,duration:.28,stagger:.055,ease:"sine.out"},.44)
   .to(spine,{opacity:0,duration:.14,ease:"power1.out"},.36)
-  .to({}, {duration:.12});
+  .to({}, {duration:.08});
 }
 function returnBookTransition(id){
  if(motion.matches)return;
@@ -382,14 +390,16 @@ function returnBookTransition(id){
  transitionSetup(book,rect);bookTransition.className="book-transition is-active is-return is-centered is-open";document.body.classList.add("book-transitioning");playRustle();
  const done=()=>{resetBookTransition();document.body.classList.remove("book-transitioning")};
  if(!gs){requestAnimationFrame(()=>bookTransition.classList.remove("is-open","is-centered"));setTimeout(done,620);return;}
- const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf");
+ const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf"),covers=bookTransition.querySelectorAll(".transition-cover"),pages=bookTransition.querySelectorAll(".transition-pages");
  gs.set(spine,{opacity:0,y:-8,rotationY:-10});transitionTimeline=gs.timeline({onComplete:done})
-  .to(leaves,{rotationY:(i)=>i<2?-17:17,duration:.16,stagger:.025,ease:"sine.in"},0)
-  .to(spread,{opacity:0,scaleX:.45,duration:.18,ease:"power2.in"},.05)
-  .call(()=>bookTransition.classList.remove("is-open"),null,.20)
-  .to(spine,{opacity:1,y:0,rotationY:0,duration:.14,ease:"power1.in"},.22)
-  .call(()=>bookTransition.classList.remove("is-centered"),null,.36)
-  .to({}, {duration:.25});
+  .to(leaves,{rotationY:(i)=>i<2?42:-42,rotationZ:(i)=>i<2?-4:4,skewY:(i)=>i<2?2:-2,duration:.20,stagger:.025,ease:"sine.in"},0)
+  .to(pages,{rotationY:(i)=>i===0?20:-20,skewY:(i)=>i===0?1.5:-1.5,scaleY:.97,duration:.24,ease:"power2.in"},.06)
+  .to(covers,{rotationY:(i)=>i===0?-10:10,duration:.27,stagger:.02,ease:"power2.in"},.10)
+  .to(spread,{opacity:0,scaleX:.22,scaleY:.92,duration:.18,ease:"power2.in"},.18)
+  .call(()=>bookTransition.classList.remove("is-open"),null,.28)
+  .to(spine,{opacity:1,y:0,rotationY:0,duration:.14,ease:"power1.in"},.30)
+  .call(()=>bookTransition.classList.remove("is-centered"),null,.42)
+  .to({}, {duration:.18});
 }
 function navigate(url){
  history.pushState({}, "",url);route({focus:true});
