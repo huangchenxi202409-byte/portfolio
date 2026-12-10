@@ -580,3 +580,9 @@ body.book-transitioning .shelf-frame{filter:brightness(.82) saturate(.82);transi
 /* GSAP owns active spread transforms to avoid competing CSS interpolation. */
 .book-transition.is-active .transition-spread{transition:opacity .14s ease!important;will-change:transform,opacity}
 .book-transition.is-active .transition-cover,.book-transition.is-active .transition-pages,.book-transition.is-active .page-leaf{will-change:transform;backface-visibility:hidden}
+
+
+/* Keep book material detail while removing the separate bottom-right cast shadows. */
+.book-volume::before{display:none!important}
+.book-spine{box-shadow:inset 3px 0 4px #fff8e21c,inset -7px 0 9px #09060475,inset 0 2px 2px #fff9e11a!important}
+@media(hover:hover) and (pointer:fine){.book-volume:hover .book-spine,.book-spine:focus-visible{box-shadow:inset 3px 0 4px #fff8e227,inset -7px 0 9px #0906048c!important}}
