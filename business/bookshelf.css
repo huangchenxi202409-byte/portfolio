@@ -145,6 +145,70 @@ body{background:#202822}body::before,.cursor-glow,.meteor-layer{display:none}
   width:100%;
 }
 .graduation-gallery figcaption{margin-top:12px}
+
+/* HKU event: two candid photographs placed like a small handmade scrapbook spread. */
+.hku-event-collage{
+  display:block;
+  position:relative;
+  justify-self:end;
+  width:min(100%,530px);
+  max-width:none;
+  min-height:360px;
+  margin:0;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+}
+.hku-event-collage .collage-photo{
+  position:absolute;
+  display:block;
+  overflow:hidden;
+  width:67%;
+  border:7px solid #fffdf8;
+  border-radius:15px;
+  background:#fffdf8;
+  box-shadow:0 2px 0 #c7bda9,0 14px 28px #45382b31;
+  transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease;
+}
+.hku-event-collage .collage-photo img{
+  display:block;
+  width:100%;
+  max-height:none;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  background:#e4ded2;
+}
+.hku-event-collage .collage-photo-1{
+  z-index:1;
+  left:1%;
+  top:4%;
+  transform:rotate(-1.5deg) translate3d(0,var(--photo-drift,0px),0);
+}
+.hku-event-collage .collage-photo-2{
+  z-index:2;
+  right:0;
+  bottom:3%;
+  transform:rotate(-7deg) translate3d(0,var(--photo-drift,0px),0);
+}
+.hku-event-collage:hover .collage-photo-1{
+  transform:rotate(-1.5deg) translate3d(-5px,calc(var(--photo-drift,0px) - 7px),0);
+  box-shadow:0 4px 0 #c7bda9,0 20px 32px #45382b38;
+}
+.hku-event-collage:hover .collage-photo-2{
+  transform:rotate(-7deg) translate3d(6px,calc(var(--photo-drift,0px) - 12px),0);
+  box-shadow:0 5px 0 #c7bda9,0 24px 36px #45382b3d;
+}
+.hku-event-collage .collage-photo:focus-visible{
+  outline:2px solid #76634c;
+  outline-offset:5px;
+}
+@media(max-width:760px){
+  .hku-event-collage{
+    justify-self:start;
+    width:min(100%,430px);
+    min-height:300px;
+  }
+}
 @keyframes graduation-slide{
   from{transform:translateX(0)}
   to{transform:translateX(-50%)}
