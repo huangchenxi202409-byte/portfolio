@@ -575,3 +575,8 @@ body.book-transitioning .shelf-frame{filter:brightness(.82) saturate(.82);transi
   background:linear-gradient(120deg,#fff7e965 0%,transparent 44%,#826d5022 100%);
 }
 .book-transition.is-open .transition-spread{transition:opacity .12s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
+
+
+/* GSAP owns active spread transforms to avoid competing CSS interpolation. */
+.book-transition.is-active .transition-spread{transition:opacity .14s ease!important;will-change:transform,opacity}
+.book-transition.is-active .transition-cover,.book-transition.is-active .transition-pages,.book-transition.is-active .page-leaf{will-change:transform;backface-visibility:hidden}
