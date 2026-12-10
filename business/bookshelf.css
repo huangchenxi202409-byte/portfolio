@@ -651,3 +651,7 @@ body.book-transitioning .shelf-frame{filter:brightness(.82) saturate(.82);transi
 @media(prefers-reduced-motion:reduce){
   .reading-book,.reading-book.is-turn-next .reading-right,.reading-book.is-turn-prev .reading-left{animation:none!important;transform:none!important}
 }
+
+/* Longer entries remain readable within their physical page boundaries on small screens. */
+.book-page{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8a58a transparent}
+.book-page::-webkit-scrollbar{width:4px}.book-page::-webkit-scrollbar-thumb{background:#b8a58a;border-radius:8px}
