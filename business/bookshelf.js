@@ -201,7 +201,7 @@ const books=[
 {id:"about",en:"About Me",zh:"关于我",color:"#536353",h:310,intro:["A curiosity about people, a respect for detail.","对人的关注，对细节的尊重。"]},
 {id:"education",en:"Educational Journey",zh:"教育旅程",color:"#77634b",h:345,timeline:true,intro:["Learning to connect marketing, risk and business decisions.","在市场营销、风险管理与商业决策之间建立联系。"]},
 {id:"career",en:"Career Footprints",zh:"职场足迹",color:"#3f5059",h:330,timeline:true,intro:["Different industries, one consistent interest in turning insight into action.","在不同的行业实践中，将洞察转化为行动。"]},
-{id:"campus",en:"Campus Stories",zh:"校园故事",color:"#79594d",h:315,timeline:true,intro:["Creating experiences and connecting people.","创造体验，连接人与人。"]},
+{id:"campus",en:"Campus Stories",zh:"校园故事",color:"#79594d",h:315,timeline:true,intro:["At HKU Business School, I helped plan a Shanghai welcome event for nearly 200 incoming postgraduate students.","在香港大学经管学院，我参与策划了上海新生见面会，迎接近 200 名即将赴港的研究生。"]},
 {id:"research",en:"Research & Competition Notes",zh:"研赛札记",color:"#4b5850",h:350,timeline:true,intro:["Notes from business competitions and student research work.","记录商业竞赛经历与学生研究助理故事。"]},
 {id:"ai-lab",en:"AI Creation Journal",zh:"AI 造物手记",color:"#4f6260",h:335,intro:["A space for AI learning, exploration, and the work I create in collaboration with AI.","记录 AI 学习探索，也收录我与 AI 协作完成的作品。"]},
 {id:"contact",en:"Contact",zh:"来信",color:"#745c43",h:290,intro:["Thank you for reading. I look forward to connecting.","感谢阅读，期待与你交流。"]}
@@ -217,7 +217,7 @@ const records={
  {title:"orientTitle",role:"orientRole",date:"2025.05.19 – 2025.07.21",body:["orientOne","orientTwo"],slot:["Approved project material","获准公开的项目材料"]}],
  campus:[
  {title:"hkubspaTitle",role:"hkubspaRole",date:"2026",body:["hkubspaOne","hkubspaTwo"],slot:["Shanghai welcome event","上海新生见面会"]},
- {title:"campusTitle",role:"campusRole",date:"2025.09.01 – 2026.06.30",body:["campusOne","campusTwo"],media:"https://huang-chenxi-portfolio.netlify.app/public/lu-ilp-esg-poster.jpg",slot:["ESG workshop poster","ESG 工坊海报"]},
+ {title:"campusTitle",role:"campusRole",date:"2021–2026",body:["campusOne","campusTwo"],media:"https://huang-chenxi-portfolio.netlify.app/public/lu-ilp-esg-poster.jpg",slot:["ESG workshop poster","ESG 工坊海报"]},
  {title:["Student representation","学生代表"],date:"2022.09 – 2026.06",body:["lnTwo"],slot:["Committee / campus activities","委员会 / 校园活动"]}],
  research:[{title:"researchTitle",role:"researchRole",date:"2025.02.10 – 2025.08.31",body:["researchOne","researchTwo"],slot:["Anonymized questionnaire / visualization","脱敏问卷 / 数据可视化"]}],
  about:[{title:["A personal preface","人物序章"],body:[["I enjoy understanding what people need and how small details affect their experience. My studies in marketing and risk management, together with internships in commercial development, operations and service, have given me different ways to approach the same question: how can a business create useful value and follow through?","我喜欢了解他人的需求，也关注细节如何影响他们的体验。市场营销与风险管理的学习，以及商业开发、商务运营和客户服务的实践，让我从不同角度思考同一个问题：商业如何创造真正有用的价值，并将它落到实处？"]],slot:["Personal portrait","个人肖像"]},{title:["Beyond the résumé","简历之外"],body:[["I hope to keep learning through conversations, research and practical experience.","我希望通过沟通、研究与实践不断学习。"]],slot:["Personal atmosphere photograph","个人氛围照片"]}],
@@ -263,7 +263,7 @@ function story(r){
  const collageLinks=urls.map((url,i)=>'<a class="photo-preview collage-photo collage-photo-'+(i+1)+'" href="'+esc(url)+'" aria-label="'+e(["View photograph","查看照片"])+' '+(i+1)+'"><img src="'+esc(url)+'" alt="'+e(r.title)+'" loading="lazy" decoding="async"></a>').join("");
  const media=urls.length?(r.collage==="hku-event"?'<figure class="story-media hku-event-collage">'+collageLinks+'</figure>':r.gallery==="graduation"?'<figure class="story-media photo-gallery graduation-gallery"><div class="graduation-frame"><div class="graduation-track">'+photoLinks+photoLinks+'</div></div><figcaption>'+e(r.slot||r.title)+'</figcaption></figure>':'<figure class="story-media photo-gallery">'+photoLinks+'<figcaption>'+e(r.slot||r.title)+'</figcaption></figure>'):'';
  const paragraphs=(r.body||[]).map(p=>'<p>'+e(p)+'</p>');
- const long=paragraphs.length>1&&t((r.body||[])[0]).length>140;
+ const long=r.collage!=="hku-event"&&paragraphs.length>1&&t((r.body||[])[0]).length>140;
  const body=long?paragraphs[0]+'<details class="read-more"><summary>'+e(["Continue reading","继续阅读"])+'</summary>'+paragraphs.slice(1).join("")+'</details>':paragraphs.join("");
  return '<article class="story reveal '+(media?'has-media':'text-only')+'"><div>'+(r.date?'<div class="date" title="'+e(r.role||r.title)+'">'+esc(r.date)+'</div>':'')+'<h2>'+e(r.title)+'</h2>'+(r.role?'<p class="role">'+e(r.role)+'</p>':'')+body+(r.courses?'<p class="role">'+e("courseLabel")+'</p><div class="course-cluster">'+r.courses.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'</div>'+media+'</article>';
 }
@@ -324,7 +324,7 @@ function route({focus=false,scroll=true}={}){
  const q=new URLSearchParams(location.search),b=books.find(b=>b.id===q.get("chapter"));
  clearReadingMotion();cover.hidden=!!b;shelf.hidden=!!b;chapter.hidden=!b;
  if(b){renderChapter(b);document.title=b.en+" | Chenxi Huang";if(scroll)window.scrollTo({top:0,behavior:"instant"});if(focus)chapter.querySelector("h1").focus({preventScroll:true});animateChapter();}
- else{document.title="Chenxi Huang - Portfolio";if(scroll){if(q.get("view")==="bookshelf"){shelf.scrollIntoView({behavior:motion.matches?"instant":"smooth"});if(focus)shelf.querySelector("h2").focus({preventScroll:true});}else window.scrollTo({top:0,behavior:"instant"});}}
+ else{document.title="Chenxi Huang - Portfolio";if(scroll){if(q.get("view")==="bookshelf"){shelf.scrollIntoView({behavior:motion.matches||q.has("return")?"instant":"smooth"});if(focus)shelf.querySelector("h2").focus({preventScroll:true});}else window.scrollTo({top:0,behavior:"instant"});}}
 }
 /* Lightweight page-rustle placeholder: deliberately silent unless the visitor enables it. */
 let shelfSound=false, audioContext=null;
@@ -343,64 +343,65 @@ const bookTransition=document.createElement("div");
 bookTransition.className="book-transition";
 bookTransition.innerHTML='<div class="transition-book"><div class="transition-spine"></div><div class="transition-spread"><i class="transition-cover cover-left"></i><i class="transition-pages pages-left"></i><i class="page-leaf leaf-left-one"></i><i class="page-leaf leaf-left-two"></i><div class="transition-title"></div><i class="page-leaf leaf-right-one"></i><i class="page-leaf leaf-right-two"></i><i class="transition-pages pages-right"></i><i class="transition-cover cover-right"></i></div></div><button type="button" class="transition-skip" aria-label="Skip book transition">Skip</button>';
 document.body.append(bookTransition);
-let transitionTimeline=null;
-function resetBookTransition(){
- transitionTimeline?.kill();transitionTimeline=null;
- bookTransition.className="book-transition";
- bookTransition.style.removeProperty("--start-x");bookTransition.style.removeProperty("--start-y");bookTransition.style.removeProperty("--start-w");bookTransition.style.removeProperty("--start-h");
+let finishFlight=null;
+function flyBook(target,book,url){
+ const gs=window.gsap, returning=!url;
+ if(!target||!book||motion.matches||!gs){if(url)navigate(url);return}
+ if(returning)target.scrollIntoView({block:"nearest",behavior:"instant"});
+ const rect=target.getBoundingClientRect();
+ const find=s=>bookTransition.querySelector(s);
+ const frame=find(".transition-book"),spine=find(".transition-spine"),spread=find(".transition-spread"),title=find(".transition-title");
+ const label=language==="zh"?book.zh:book.en;
+ spine.textContent=title.textContent=label;
+ bookTransition.style.setProperty("--book",book.color);
+ bookTransition.className="book-transition is-active is-centered flowing";
+ const w=frame.offsetWidth,h=frame.offsetHeight;
+ frame.style.left=(innerWidth-w)/2+"px";
+ frame.style.top=(innerHeight-h)/2+"px";
+ const dx=rect.left+rect.width/2-innerWidth/2,dy=rect.top+rect.height/2-innerHeight/2;
+ const slot=target.closest(".book-volume");
+ slot.style.visibility="hidden";
+ const tl=gs.timeline({paused:true});
+ function finish(cancel=false){
+  if(!finishFlight)return;
+  finishFlight=null;
+  clearTimeout(safetyTimer);tl.kill();slot.style.visibility="";
+  bookTransition.className="book-transition";
+  bookTransition.querySelectorAll("*").forEach(n=>n.removeAttribute("style"));
+  bookTransition.removeAttribute("style");
+  bookTransition.onclick=null;
+  if(url&&!cancel)navigate(url);
+ }
+ const safetyTimer=setTimeout(()=>finish(),1100);
+ finishFlight=finish;
+ bookTransition.onclick=()=>finish();
+ tl.fromTo(frame,{x:dx,y:dy,scaleX:rect.width/w,scaleY:rect.height/h,rotation:-1.4},
+  {x:0,y:0,scaleX:1,scaleY:1,rotation:0,duration:.39,ease:"sine.inOut"},0)
+ .fromTo(bookTransition,{backgroundColor:"rgba(25,21,16,0)"},{backgroundColor:"rgba(25,21,16,.34)",duration:.34,ease:"sine.inOut"},0)
+ .fromTo(spine,{opacity:1},{opacity:0,duration:.115,ease:"sine.inOut"},.36)
+ .fromTo(spread,{opacity:0},{opacity:1,duration:.09,ease:"sine.inOut"},.35);
+ for(const side of ["left","right"]){
+  const left=side==="left",sign=left?1:-1;
+  const layers=[".cover-"+side,".pages-"+side,".leaf-"+side+"-one",".leaf-"+side+"-two"];
+  layers.forEach((sel,i)=>{
+   const el=find(sel),start=.35+i*.029+(left?0:.016);
+   tl.fromTo(el,{rotationY:sign*(74+i*4),skewY:sign*i*1.3,transformOrigin:left?"100% 50%":"0% 50%"},
+    {rotationY:sign*(i===0?-4:0),skewY:0,duration:.335,ease:"sine.inOut"},start);
+   if(i>1)tl.fromTo(el,{borderRadius:left?"22% 0 0 6% / 14% 0 0 4%":"0 22% 6% 0 / 0 14% 4% 0"},
+    {borderRadius:left?"4% 0 0 8% / 3% 0 0 6%":"0 4% 8% 0 / 0 3% 6% 0",duration:.29,ease:"sine.out"},start+.065);
+  });
+ }
+ tl.fromTo(title,{opacity:0,y:5},{opacity:1,y:0,duration:.125,ease:"sine.out"},.645)
+ .to(bookTransition,{opacity:0,duration:.085,ease:"sine.in"},.81);
+ if(returning)tl.eventCallback("onReverseComplete",()=>finish()).reverse(0);
+ else tl.eventCallback("onComplete",()=>finish()).play();
 }
-function transitionSetup(book,rect){
- const spine=bookTransition.querySelector(".transition-spine"),title=bookTransition.querySelector(".transition-title");
- spine.style.setProperty("--book",book?.color||"#4d5b50");
- spine.textContent=book?(language==="zh"?book.zh:book.en):"";
- title.textContent=book?(language==="zh"?book.zh:book.en):"";
- bookTransition.style.setProperty("--start-x",rect.left+"px");bookTransition.style.setProperty("--start-y",rect.top+"px");bookTransition.style.setProperty("--start-w",rect.width+"px");bookTransition.style.setProperty("--start-h",rect.height+"px");
-}
-function openBookTransition(a,url){
- if(motion.matches){navigate(url);return;}
- const rect=a.getBoundingClientRect(),book=books.find(x=>url.includes("chapter="+x.id)),gs=window.gsap;
- transitionSetup(book,rect);bookTransition.className="book-transition is-active";document.body.classList.add("book-transitioning");playRustle();
- const complete=()=>{resetBookTransition();document.body.classList.remove("book-transitioning");navigate(url);};
- const skip=()=>{if(transitionTimeline)transitionTimeline.progress(1);else complete();};
- bookTransition.querySelector(".transition-skip").onclick=skip;
- if(!gs){requestAnimationFrame(()=>bookTransition.classList.add("is-centered"));setTimeout(()=>bookTransition.classList.add("is-open"),300);setTimeout(complete,780);return;}
- const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf"),covers=bookTransition.querySelectorAll(".transition-cover"),pages=bookTransition.querySelectorAll(".transition-pages");
- const leftCover=covers[0],rightCover=covers[1],leftPages=pages[0],rightPages=pages[1],leftLeaves=[leaves[0],leaves[1]],rightLeaves=[leaves[2],leaves[3]];
- gs.set([spine,spread,...covers,...pages,...leaves],{clearProps:"all"});
- gs.set([leftCover,leftPages,...leftLeaves],{transformPerspective:1200,transformOrigin:"100% 50%"});
- gs.set([rightCover,rightPages,...rightLeaves],{transformPerspective:1200,transformOrigin:"0% 50%"});
- transitionTimeline=gs.timeline({onComplete:complete})
-  .call(()=>bookTransition.classList.add("is-centered"))
-  .to(spine,{y:-8,rotationY:-10,duration:.30,ease:"power3.out"},0)
-  .call(()=>{bookTransition.classList.add("is-open");playRustle()},null,.30)
-  .fromTo(spread,{opacity:0,scaleX:.22,scaleY:.92},{opacity:1,scaleX:1,scaleY:1,duration:.18,ease:"power2.out"},.30)
-  .fromTo(leftCover,{rotationY:0,skewY:0},{rotationY:-11,skewY:-.7,duration:.38,ease:"power2.out"},.31)
-  .fromTo(rightCover,{rotationY:0,skewY:0},{rotationY:11,skewY:.7,duration:.38,ease:"power2.out"},.31)
-  .fromTo(leftPages,{rotationY:22,skewY:1.8,scaleY:.96},{rotationY:-2,skewY:0,scaleY:1,duration:.36,ease:"power2.out"},.36)
-  .fromTo(rightPages,{rotationY:-22,skewY:-1.8,scaleY:.96},{rotationY:2,skewY:0,scaleY:1,duration:.36,ease:"power2.out"},.36)
-  .fromTo(leftLeaves,{rotationY:(i)=>46+i*13,rotationZ:(i)=>-4-i*1.5,skewY:2},{rotationY:0,rotationZ:0,skewY:0,duration:.30,stagger:.05,ease:"power1.out"},.42)
-  .fromTo(rightLeaves,{rotationY:(i)=>-46-i*13,rotationZ:(i)=>4+i*1.5,skewY:-2},{rotationY:0,rotationZ:0,skewY:0,duration:.30,stagger:.05,ease:"power1.out"},.44)
-  .to(spine,{opacity:0,duration:.14,ease:"power1.out"},.36)
-  .to({}, {duration:.08});
-}
+function openBookTransition(a,url){flyBook(a,books.find(b=>url==="?chapter="+b.id),url)}
 function returnBookTransition(id){
- if(motion.matches)return;
- const target=shelf.querySelector('.book-spine[href="?chapter='+id+'"]');if(!target)return;
- const rect=target.getBoundingClientRect(),book=books.find(x=>x.id===id),gs=window.gsap;
- transitionSetup(book,rect);bookTransition.className="book-transition is-active is-return is-centered is-open";document.body.classList.add("book-transitioning");playRustle();
- const done=()=>{resetBookTransition();document.body.classList.remove("book-transitioning")};
- if(!gs){requestAnimationFrame(()=>bookTransition.classList.remove("is-open","is-centered"));setTimeout(done,620);return;}
- const spine=bookTransition.querySelector(".transition-spine"),spread=bookTransition.querySelector(".transition-spread"),leaves=bookTransition.querySelectorAll(".page-leaf"),covers=bookTransition.querySelectorAll(".transition-cover"),pages=bookTransition.querySelectorAll(".transition-pages");
- gs.set(spine,{opacity:0,y:-8,rotationY:-10});transitionTimeline=gs.timeline({onComplete:done})
-  .to(leaves,{rotationY:(i)=>i<2?42:-42,rotationZ:(i)=>i<2?-4:4,skewY:(i)=>i<2?2:-2,duration:.20,stagger:.025,ease:"sine.in"},0)
-  .to(pages,{rotationY:(i)=>i===0?20:-20,skewY:(i)=>i===0?1.5:-1.5,scaleY:.97,duration:.24,ease:"power2.in"},.06)
-  .to(covers,{rotationY:(i)=>i===0?-10:10,duration:.27,stagger:.02,ease:"power2.in"},.10)
-  .to(spread,{opacity:0,scaleX:.22,scaleY:.92,duration:.18,ease:"power2.in"},.18)
-  .call(()=>bookTransition.classList.remove("is-open"),null,.28)
-  .to(spine,{opacity:1,y:0,rotationY:0,duration:.14,ease:"power1.in"},.30)
-  .call(()=>bookTransition.classList.remove("is-centered"),null,.42)
-  .to({}, {duration:.18});
+ const book=books.find(b=>b.id===id);
+ if(book)flyBook(shelf.querySelector('.book-spine[href="?chapter='+book.id+'"]'),book);
 }
+motion.addEventListener?.("change",()=>finishFlight?.());
 function navigate(url){
  history.pushState({}, "",url);route({focus:true});
  const returnId=new URLSearchParams(url.split("?")[1]||"").get("return");
@@ -413,7 +414,7 @@ document.addEventListener("click",ev=>{
  const url=a.classList.contains("explore-action")?"?view=bookshelf":a.classList.contains("logo")?location.pathname:a.getAttribute("href");
  if(a.classList.contains("book-spine"))openBookTransition(a,url);else navigate(url);
 });
-window.addEventListener("popstate",()=>route());
+window.addEventListener("popstate",()=>{finishFlight?.(true);route()});
 function applyLanguage(){
  document.documentElement.lang=language==="zh"?"zh-CN":"en";
  document.querySelectorAll("[data-i18n]").forEach(n=>{const key=n.dataset.i18n;if(key==="explore")n.textContent=e(["Explore the bookshelf","探索书架"]);else if(translations[language][key])n.textContent=t(key)});
