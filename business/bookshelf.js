@@ -409,7 +409,7 @@ function navigate(url){
 }
 document.addEventListener("click",ev=>{
  const sound=ev.target.closest(".shelf-sound");if(sound){shelfSound=!shelfSound;sound.setAttribute("aria-pressed",String(shelfSound));sound.setAttribute("aria-label",shelfSound?e(["Disable page sound","关闭翻页声音"]):e(["Enable page sound","开启翻页声音"]));sound.title=shelfSound?e(["Sound on","声音已开启"]):e(["Sound is muted","声音默认静音"]);return;}
- const a=ev.target.closest(".book-spine,.back-book,.explore-action,.logo");if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
+ const a=ev.target.closest(".book-spine,.back-book,.explore-action,.logo") || ev.target.closest(".book-volume")?.querySelector(".book-spine");if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
  ev.preventDefault();
  const url=a.classList.contains("explore-action")?"?view=bookshelf":a.classList.contains("logo")?location.pathname:a.getAttribute("href");
  if(a.classList.contains("book-spine"))openBookTransition(a,url);else navigate(url);
