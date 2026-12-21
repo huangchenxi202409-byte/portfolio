@@ -586,3 +586,18 @@ body.book-transitioning .shelf-frame{filter:brightness(.82) saturate(.82);transi
 .book-volume::before{display:none!important}
 .book-spine{box-shadow:inset 3px 0 4px #fff8e21c,inset -7px 0 9px #09060475,inset 0 2px 2px #fff9e11a!important}
 @media(hover:hover) and (pointer:fine){.book-volume:hover .book-spine,.book-spine:focus-visible{box-shadow:inset 3px 0 4px #fff8e227,inset -7px 0 9px #0906048c!important}}
+
+/* Keep the chapter imprint on the recto throughout both directions. */
+.book-transition.flowing,.flowing .transition-book,.flowing .transition-spread,.flowing .transition-spine{transition:none!important}
+.book-transition.flowing.is-centered .transition-book{transform:none;translate:none}
+.flowing .transition-spread{transform:translate(-50%,-50%);perspective:1500px;transform-style:flat;isolation:isolate}
+.flowing .transition-cover{background-color:var(--book);z-index:0}
+.flowing .transition-pages{z-index:1}
+.flowing .page-leaf{width:47%;top:5%;bottom:6%;opacity:1;filter:none}
+.flowing .leaf-left-one,.flowing .leaf-left-two{left:3%}
+.flowing .leaf-right-one,.flowing .leaf-right-two{right:3%}
+.flowing .transition-spread::before{width:3.6%;top:4%;bottom:5%;box-shadow:none;background:linear-gradient(90deg,transparent,#76573436 40%,#49341f80 50%,#76573436 60%,transparent)}
+.flowing .transition-title{left:56%;width:37%;top:50%;transform:none;translate:0 -50%;font-size:clamp(13px,3.5vw,29px);line-height:1.25;overflow-wrap:anywhere;text-wrap:balance;z-index:7}
+.flowing .transition-spine{font-size:clamp(12px,2.6vw,17px);overflow-wrap:anywhere}
+.chapter-campus .story:has(.hku-event-collage) h2{color:#304b3c}
+.chapter-campus .story:has(.hku-event-collage) .role{border-left:3px solid #9e8963;padding-left:12px}
